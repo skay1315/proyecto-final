@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>es tu turno VENEZUELA — Vista Previa Interactiva (Teléfono y Google Chrome)</title>
+  <title>es tu turno VENEZUELA — Plataforma Digital de San, Tanda y Susu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,20 +59,20 @@
 </head>
 <body class="min-h-screen bg-slate-200/85 text-[#0B2545] antialiased selection:bg-[#FFD100]/40">
 
-  <!-- Barra Superior del Simulador de Vista Previa (Sin menciones de administrador) -->
+  <!-- Barra Superior de la Aplicación (Sin menciones de administrador) -->
   <header class="sticky top-0 z-40 bg-[#0B2545]/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5">
         <span id="preview-bar-logo" class="inline-flex items-center"></span>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-extrabold text-sm tracking-tight">Vista Previa · es tu turno VENEZUELA</span>
+            <span class="font-extrabold text-sm tracking-tight">es tu turno VENEZUELA</span>
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFD100]/20 text-[#FFD100] border border-[#FFD100]/40">
               BCV Auto + Pago Móvil QR + Plan 4
             </span>
           </div>
           <p class="text-[11px] text-slate-300 hidden md:block">
-            Simulador interactivo en Teléfono Móvil y Google Chrome · Contratos y claves al correo
+            Aplicación operativa en Teléfono Móvil y Google Chrome · Contratos y claves al correo
           </p>
         </div>
       </div>
@@ -91,7 +91,7 @@
         </div>
 
         <button type="button" id="btn-sim-install" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition cursor-pointer">
-          📜 Simular Instalación
+          📜 Términos de Uso
         </button>
 
         <button type="button" id="btn-reset-demo" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-100 transition cursor-pointer">
@@ -521,9 +521,9 @@
 
     function buildCustomPlan4Object(cfg) {
       const modality = (cfg.modality || 'Bolsa').trim();
-      const frequency = (cfg.frequency || 'Mensual').trim();
-      const participantsCount = 10;
-      const netPotUsd = Math.max(1050, Number(cfg.netPotUsd || 1200));
+      const frequency = (cfg.frequency || 'Quincenal').trim();
+      const participantsCount = Math.max(2, Math.round(Number(cfg.participantsCount || 20)));
+      const netPotUsd = Number(cfg.netPotUsd || 3000);
       const adminFeeUsd = Math.max(1, Number(cfg.adminFeeUsd || 22));
       const netShareUsd = Number((netPotUsd / participantsCount).toFixed(2));
       const totalQuotaUsd = Number((netShareUsd + adminFeeUsd).toFixed(2));
@@ -592,7 +592,7 @@
     /* ===================================================================== */
     /* 4. ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE             */
     /* ===================================================================== */
-    const PREVIEW_STORAGE_KEY = 'es_tu_turno_venezuela_preview_v6';
+    const PREVIEW_STORAGE_KEY = 'es_tu_turno_venezuela_app_v7';
 
     function createInitialDemoState() {
       const p1 = BASE_SAN_PLANS.plan1;
@@ -604,8 +604,10 @@
         plan4Draft: {
           modality: 'Bolsa',
           title: '',
-          frequency: 'Mensual',
-          netPotUsd: 1200,
+          frequency: 'Quincenal',
+          participantsCount: 20,
+          netShareUsd: 150,
+          netPotUsd: 3000,
           adminFeeUsd: 22
         },
         groupName: `${p1.name} · Tasa BCV`,
@@ -1762,7 +1764,16 @@
       const quotaBs = plan.totalQuotaUsd * state.bcvRateBs;
       const moraBs = getLateFeeBs();
       const pendingKyc = state.kycRequests.filter((r) => r.status === 'pending');
-      const draft = state.plan4Draft || { modality: 'Bolsa', title: '', frequency: 'Mensual', netPotUsd: 1200, adminFeeUsd: 22 };
+      const draft = {
+        modality: 'Bolsa',
+        title: '',
+        frequency: 'Quincenal',
+        participantsCount: 20,
+        netShareUsd: 150,
+        netPotUsd: 3000,
+        adminFeeUsd: 22,
+        ...(state.plan4Draft || {})
+      };
       const previewP4 = buildCustomPlan4Object(draft);
 
       return `
@@ -1803,14 +1814,14 @@
             </div>
           </div>
 
-          <!-- Constructor Exclusivo Plan 4 (+$1,000 USD · Capacidad 10 Personas) -->
+          <!-- Constructor Exclusivo Plan 4 (Pozo > $1,000 USD · Cuotas y Rondas Flexibles) -->
           <div class="p-3.5 rounded-2xl bg-white border-2 border-[#00247D]/25 shadow-2xs space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFD100]/30 text-[#0B2545]">
-                  Exclusivo Administrador · Capacidad 10 Personas
+                  Exclusivo Administrador · Cuotas y Rondas Flexibles
                 </span>
-                <h3 class="mt-1 text-xs sm:text-sm font-extrabold text-[#0B2545]">🏆 Configurar Plan 4 (Más de $1,000 USD)</h3>
+                <h3 class="mt-1 text-xs sm:text-sm font-extrabold text-[#0B2545]">🏆 Configurar Plan 4 (Pozo Mayor a $1,000 USD)</h3>
               </div>
               ${state.customPlan4 ? `
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
@@ -1833,43 +1844,51 @@
               <div>
                 <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Frecuencia de Pago *</label>
                 <select id="p4-frequency-select" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                  ${['Mensual', 'Quincenal', 'Semanal'].map((f) => `<option value="${f}" ${draft.frequency === f ? 'selected' : ''}>${f}</option>`).join('')}
+                  ${['Quincenal', 'Mensual', 'Semanal'].map((f) => `<option value="${f}" ${draft.frequency === f ? 'selected' : ''}>${f}</option>`).join('')}
                 </select>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pozo Total (> $1,000 USD) *</label>
-                <input id="p4-pot-input" type="number" min="1050" step="50" value="${escapeHTML(draft.netPotUsd)}" placeholder="1200" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#00247D]" />
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Aporte al Pozo x Cuota ($ USD) *</label>
+                <input id="p4-share-input" type="number" min="1" step="any" value="${escapeHTML(previewP4.netShareUsd)}" placeholder="150" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#00247D]" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Interés / Comisión Admin x Pers. ($)</label>
-                <input id="p4-fee-input" type="number" min="1" step="1" value="${escapeHTML(draft.adminFeeUsd)}" placeholder="22" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-emerald-700" />
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Cantidad de Cupos / Rondas *</label>
+                <input id="p4-count-input" type="number" min="4" max="60" step="1" value="${escapeHTML(previewP4.participantsCount)}" placeholder="20" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#0B2545]" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Capacidad del Grupo</label>
-                <input type="text" value="10 Personas (Fijo)" disabled class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-xs font-extrabold text-slate-700" />
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pozo Total (> $1,000 USD) *</label>
+                <input id="p4-pot-input" type="number" min="1001" step="any" value="${escapeHTML(previewP4.netPotUsd)}" placeholder="3000" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#00247D]" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Nombre Personalizado (Opcional)</label>
-                <input id="p4-title-input" type="text" value="${escapeHTML(draft.title || '')}" placeholder="Ej. Plan 4 — Bolsa VIP $1,200" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Interés / Comisión Admin x Cuota ($)</label>
+                <input id="p4-fee-input" type="number" min="1" step="any" value="${escapeHTML(draft.adminFeeUsd)}" placeholder="22" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-emerald-700" />
               </div>
             </div>
 
+            <div>
+              <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Nombre Personalizado (Opcional)</label>
+              <input id="p4-title-input" type="text" value="${escapeHTML(draft.title || '')}" placeholder="Ej. Plan 4 — Bolsa Quincenal $3,000 (20 quincenas)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+            </div>
+
             <div class="p-2.5 rounded-xl bg-[#eef4fb] border border-[#b3ceed] text-[11px] text-[#0B2545] space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold">Vista previa · ${escapeHTML(previewP4.name)}</span>
-                <span class="px-1.5 py-0.2 rounded-full bg-[#00247D] text-white text-[9px] font-extrabold">10 Participantes</span>
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-extrabold">Resumen · ${escapeHTML(previewP4.name)}</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-[#00247D] text-white text-[9px] font-extrabold shrink-0">${previewP4.participantsCount} Cupos / Rondas</span>
               </div>
+              <p>
+                Cálculo: <strong>${fmtUsd(previewP4.netShareUsd)}</strong> (${previewP4.frequency.toLowerCase()}) × <strong>${previewP4.participantsCount} rondas</strong> = Pozo Total <strong>${fmtUsd(previewP4.netPotUsd)}</strong> (${fmtBs(previewP4.netPotUsd * state.bcvRateBs)}).
+              </p>
               <p>
                 Cuota por persona: <strong>${fmtUsd(previewP4.totalQuotaUsd)}</strong> (${fmtBs(previewP4.totalQuotaUsd * state.bcvRateBs)}) = <strong>${fmtUsd(previewP4.netShareUsd)}</strong> pozo + <strong>${fmtUsd(previewP4.adminFeeUsd)}</strong> comisión (${previewP4.commissionPct}).
               </p>
               <p class="text-emerald-900 font-bold">
-                Ganancia Admin: ${fmtUsd(previewP4.adminRoundUsd)}/ronda · ${fmtUsd(previewP4.adminCycleUsd)} en las 10 rondas (${fmtBs(previewP4.adminCycleUsd * state.bcvRateBs)}).
+                Ganancia Admin: ${fmtUsd(previewP4.adminRoundUsd)}/ronda · ${fmtUsd(previewP4.adminCycleUsd)} en las ${previewP4.participantsCount} rondas (${fmtBs(previewP4.adminCycleUsd * state.bcvRateBs)}).
               </p>
             </div>
 
@@ -1994,7 +2013,7 @@
               <div>
                 <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Ronda Activa</label>
                 <select id="adm-round-select" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                  ${state.participants.map((_, idx) => `<option value="${idx + 1}" ${state.currentRound === idx + 1 ? 'selected' : ''}>Ronda ${idx + 1}</option>`).join('')}
+                  ${Array.from({ length: Math.max(plan.participantsCount, state.participants.length) }, (_, idx) => `<option value="${idx + 1}" ${state.currentRound === idx + 1 ? 'selected' : ''}>Ronda ${idx + 1}</option>`).join('')}
                 </select>
               </div>
             </div>
@@ -2293,28 +2312,53 @@
         });
       }
 
-      // Eventos Constructor Plan 4 (+$1,000 USD · 10 Personas)
-      const syncPlan4DraftFromInputs = () => {
+      // Eventos Constructor Plan 4 (Pozo > $1,000 USD · Cuotas y Rondas Flexibles)
+      const syncPlan4DraftFromInputs = (changedField = 'pot') => {
         const modEl = containerEl.querySelector('#p4-modality-select');
         const freqEl = containerEl.querySelector('#p4-frequency-select');
+        const shareEl = containerEl.querySelector('#p4-share-input');
+        const countEl = containerEl.querySelector('#p4-count-input');
         const potEl = containerEl.querySelector('#p4-pot-input');
         const feeEl = containerEl.querySelector('#p4-fee-input');
         const titleEl = containerEl.querySelector('#p4-title-input');
         if (!modEl || !potEl) return;
+
+        const count = Math.max(2, Math.round(Number(countEl?.value || 20)));
+        let share = Number(shareEl?.value || 0);
+        let pot = Number(potEl.value || 0);
+
+        if (changedField === 'share' || changedField === 'count') {
+          pot = Number((share * count).toFixed(2));
+        } else {
+          share = Number((pot / count).toFixed(2));
+        }
+
         state.plan4Draft = {
           modality: modEl.value || 'Bolsa',
-          frequency: freqEl?.value || 'Mensual',
-          netPotUsd: Number(potEl.value || 1200),
+          frequency: freqEl?.value || 'Quincenal',
+          participantsCount: count,
+          netShareUsd: share,
+          netPotUsd: pot,
           adminFeeUsd: Number(feeEl?.value || 22),
           title: titleEl?.value || ''
         };
       };
 
-      ['#p4-modality-select', '#p4-frequency-select', '#p4-pot-input', '#p4-fee-input', '#p4-title-input'].forEach((sel) => {
+      const p4FieldMap = [
+        ['#p4-modality-select', 'meta'],
+        ['#p4-frequency-select', 'meta'],
+        ['#p4-share-input', 'share'],
+        ['#p4-count-input', 'count'],
+        ['#p4-pot-input', 'pot'],
+        ['#p4-fee-input', 'meta'],
+        ['#p4-title-input', 'meta']
+      ];
+
+      p4FieldMap.forEach(([sel, fieldKey]) => {
         const el = containerEl.querySelector(sel);
         if (el) {
           el.addEventListener('change', () => {
-            syncPlan4DraftFromInputs();
+            syncPlan4DraftFromInputs(fieldKey);
             persistState();
             renderAll();
           });
@@ -2324,10 +2368,17 @@
       const savePlan4Btn = containerEl.querySelector('[data-action="save-activate-plan-4"]');
       if (savePlan4Btn) {
         savePlan4Btn.addEventListener('click', () => {
-          syncPlan4DraftFromInputs();
+          const shareEl = containerEl.querySelector('#p4-share-input');
+          const potEl = containerEl.querySelector('#p4-pot-input');
+          const curShare = Number(shareEl?.value || 0);
+          const curPot = Number(potEl?.value || 0);
+          const prevPot = Number(state.plan4Draft?.netPotUsd || 3000);
+          const changedField = Math.abs(curPot - prevPot) > 0.001 ? 'pot' : (curShare > 0 ? 'share' : 'pot');
+
+          syncPlan4DraftFromInputs(changedField);
           const rawPot = Number(state.plan4Draft.netPotUsd || 0);
           if (rawPot <= 1000) {
-            showToast('El pozo total del Plan 4 debe ser mayor a $1,000 USD (ej. $1,200).', '⚠️');
+            showToast('El pozo total del Plan 4 (Cuota × Rondas) debe ser mayor a $1,000 USD (ej. $150 × 20 = $3,000).', '⚠️');
             return;
           }
           const builtPlan4 = buildCustomPlan4Object(state.plan4Draft);
@@ -2337,7 +2388,7 @@
           state.groupName = `${builtPlan4.name} · Tasa BCV`;
           persistState();
           renderAll();
-          showToast(`${builtPlan4.name} (10 personas) creado y activado.`, '🏆');
+          showToast(`${builtPlan4.name} (${builtPlan4.participantsCount} rondas) creado y activado.`, '🏆');
         });
       }
 
@@ -2570,7 +2621,7 @@
       persistState();
       renderAll();
       syncOfficialBcvRate(true);
-      showToast('Vista previa reiniciada.', '↺');
+      showToast('Datos restablecidos.', '↺');
     });
 
     document.getElementById('btn-close-terms').addEventListener('click', closeTermsModal);
