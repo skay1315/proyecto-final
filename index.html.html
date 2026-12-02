@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>es tu turno VENEZUELA — Vista Previa Interactiva (Teléfono y Google Chrome)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 10h14l10 34L42 10h14L36 54h-8L8 10z' fill='%230B2545'/%3E%3Cpath d='M10 10h12l8 28-6 10L10 10z' fill='%23FFD100'/%3E%3Cpath d='M15 24l10 24-3 6-12-24 5-6z' fill='%2300247D'/%3E%3Cpath d='M42 10h14L36 54h-8l14-44z' fill='%23CF142B'/%3E%3C/svg%3E" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .app-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: rgba(11, 37, 69, 0.22);
+      border-radius: 999px;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-enter {
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-contract-area,
+      #printable-contract-area * {
+        visibility: visible;
+      }
+      #printable-contract-area {
+        position: fixed;
+        inset: 0;
+        background: #ffffff;
+        padding: 24px;
+        z-index: 9999;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-200/85 text-[#0B2545] antialiased selection:bg-[#FFD100]/40">
+
+  <!-- Barra Superior del Simulador de Vista Previa (Sin menciones de administrador) -->
+  <header class="sticky top-0 z-40 bg-[#0B2545]/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <span id="preview-bar-logo" class="inline-flex items-center"></span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm tracking-tight">Vista Previa · es tu turno VENEZUELA</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFD100]/20 text-[#FFD100] border border-[#FFD100]/40">
+              BCV Auto + Pago Móvil QR + Plan 4
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 hidden md:block">
+            Simulador interactivo en Teléfono Móvil y Google Chrome · Contratos y claves al correo
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles de Dispositivo y Acciones -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex p-1 rounded-xl bg-white/10 border border-white/15" role="group" aria-label="Selector de dispositivo">
+          <button type="button" id="btn-device-phone" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-white text-[#0B2545] shadow-xs cursor-pointer">
+            <span>📱</span>
+            <span>Teléfono</span>
+          </button>
+          <button type="button" id="btn-device-chrome" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:text-white cursor-pointer">
+            <span>🌐</span>
+            <span>Google Chrome</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-sim-install" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition cursor-pointer">
+          📜 Simular Instalación
+        </button>
+
+        <button type="button" id="btn-reset-demo" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-100 transition cursor-pointer">
+          ↺ Reiniciar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Escenario Principal -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 flex flex-col items-center">
+    <div class="w-full max-w-5xl mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 px-1">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="font-bold text-[#0B2545]">Vista Pública Limpia:</span>
+        <span>Cuotas + interés operativo a tasa BCV · Pago Móvil Mercantil con QR · Registro KYC con envío automático de contrato.</span>
+      </div>
+      <div id="top-legal-pill" class="font-semibold"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MARCO 1: TELÉFONO MÓVIL REALISTA                                      -->
+    <!-- ===================================================================== -->
+    <section id="phone-mockup-wrapper" class="w-full flex justify-center">
+      <div class="w-[392px] max-w-full bg-[#111622] rounded-[48px] p-[12px] shadow-[0_25px_70px_-15px_rgba(11,37,69,0.42),0_0_0_2px_#334155,0_0_0_5px_#0f172a] relative">
+        <div class="hidden sm:block absolute -left-[7px] top-28 w-[4px] h-9 bg-slate-700 rounded-l"></div>
+        <div class="hidden sm:block absolute -left-[7px] top-40 w-[4px] h-14 bg-slate-700 rounded-l"></div>
+        <div class="hidden sm:block absolute -left-[7px] top-56 w-[4px] h-14 bg-slate-700 rounded-l"></div>
+        <div class="hidden sm:block absolute -right-[7px] top-44 w-[4px] h-20 bg-slate-700 rounded-r"></div>
+
+        <div class="bg-[#F4F7FB] rounded-[36px] overflow-hidden h-[780px] max-h-[82vh] flex flex-col relative">
+          <div class="bg-[#0B2545] text-white px-5 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-bold relative select-none shrink-0">
+            <span id="phone-clock">12:35</span>
+            <div class="w-24 h-[22px] bg-black rounded-full absolute left-1/2 -translate-x-1/2 top-1.5 flex items-center justify-end pr-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400/50"></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>5G</span>
+              <span class="px-1.5 py-0.2 bg-emerald-400/20 text-emerald-300 rounded text-[10px]">88%</span>
+            </div>
+          </div>
+
+          <div id="phone-app-container" class="flex-1 overflow-y-auto app-scroll flex flex-col"></div>
+
+          <div class="bg-white border-t border-slate-200 py-2 flex justify-center shrink-0">
+            <div class="w-28 h-1 rounded-full bg-slate-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MARCO 2: NAVEGADOR GOOGLE CHROME DESKTOP                               -->
+    <!-- ===================================================================== -->
+    <section id="chrome-mockup-wrapper" class="hidden w-full max-w-5xl">
+      <div class="bg-[#DEE1E6] rounded-2xl overflow-hidden border border-slate-300 shadow-[0_25px_70px_-15px_rgba(11,37,69,0.35)]">
+        <div class="px-3.5 pt-2.5 flex items-end gap-2 bg-[#DEE1E6]">
+          <div class="flex items-center gap-1.5 pb-2.5 pr-2">
+            <span class="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+            <span class="w-3 h-3 rounded-full bg-[#27C93F]"></span>
+          </div>
+          <div class="bg-white text-[#0B2545] px-3.5 py-2 rounded-t-xl text-xs font-bold flex items-center gap-2 shadow-2xs max-w-xs">
+            <span id="chrome-tab-logo" class="inline-flex items-center"></span>
+            <span class="truncate">es tu turno VENEZUELA — San · Tanda · Susu</span>
+          </div>
+          <div class="pb-2 text-slate-600 text-sm font-bold px-1.5 select-none">+</div>
+        </div>
+
+        <div class="bg-white px-3.5 py-2 border-b border-slate-200 flex items-center gap-2.5">
+          <div class="flex items-center gap-2 text-slate-500 text-sm font-bold select-none">
+            <span>←</span>
+            <span>→</span>
+            <span>↻</span>
+          </div>
+          <div class="flex-1 bg-[#F1F3F4] rounded-full px-3.5 py-1.5 text-xs text-slate-700 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 truncate">
+              <span class="text-emerald-700 font-bold">🔒</span>
+              <span class="font-medium truncate">https://estuturno-venezuela.app/san-digital</span>
+            </div>
+            <span id="chrome-omnibox-rate" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0B2545]/10 text-[#0B2545]">
+              BCV Auto: 932,09 Bs/$
+            </span>
+          </div>
+        </div>
+
+        <div id="chrome-app-container" class="bg-[#F4F7FB] h-[690px] max-h-[76vh] overflow-y-auto app-scroll"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: TÉRMINOS Y CONDICIONES (INSTALACIÓN Y CONSULTA)              -->
+  <!-- ===================================================================== -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B2545]/70 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-2xl p-4 sm:p-5 max-h-[90vh] overflow-y-auto space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="terms-modal-logo"></span>
+          <div>
+            <h2 class="text-base font-extrabold text-[#0B2545]">Términos y Condiciones de Uso</h2>
+            <p class="text-xs text-slate-500">Contrato de Instalación y Adhesión · Versión v1.0 (2026)</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-terms" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="terms-legal-body" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 max-h-60 overflow-y-auto text-xs text-slate-700 space-y-2.5 leading-relaxed"></div>
+
+      <div id="terms-receipt-banner" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"></div>
+
+      <label class="flex items-start gap-2.5 text-xs font-semibold text-[#0B2545] cursor-pointer select-none">
+        <input type="checkbox" id="chk-terms-accept" class="mt-0.5 rounded border-slate-300 text-[#00247D] focus:ring-[#00247D]" />
+        <span>He leído y acepto los Términos y Condiciones de Uso, los montos e intereses operativos a tasa BCV, la mora de $4.00 USD a tasa Euro y la validación de identidad KYC.</span>
+      </label>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button type="button" id="btn-copy-receipt" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">
+          📋 Copiar Comprobante
+        </button>
+        <button type="button" id="btn-accept-terms" class="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#00247D] text-white text-xs font-extrabold shadow-xs cursor-pointer">
+          ✓ Aceptar y Continuar a la App
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ACCESO PRIVADO + CAMBIO DE CLAVE POR CÓDIGO AL CORREO        -->
+  <!-- ===================================================================== -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B2545]/70 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="pin-modal-logo"></span>
+          <div>
+            <h2 id="pin-modal-title" class="text-sm font-extrabold text-[#0B2545]">Acceso Privado</h2>
+            <p id="pin-modal-subtitle" class="text-[11px] text-slate-500">Ingresa tu clave PIN de 4 a 6 dígitos</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-pin" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer">✕</button>
+      </div>
+
+      <!-- SUB-VISTA A: INGRESAR PIN -->
+      <div id="pin-login-section" class="space-y-3">
+        <div>
+          <label for="inp-admin-pin" class="block text-xs font-bold text-slate-700 mb-1">Clave PIN Privada</label>
+          <input type="password" id="inp-admin-pin" maxlength="6" inputmode="numeric" placeholder="••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tracking-widest focus:outline-none focus:border-[#00247D]" />
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="btn-open-change-pin-flow" class="text-[11px] font-extrabold text-[#00247D] hover:underline cursor-pointer text-left">
+            🔑 Modificar o Cambiar Clave (Enviar código al correo)
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-cancel-pin" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Cancelar</button>
+            <button type="button" id="btn-submit-pin" class="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#00247D] text-white text-xs font-extrabold cursor-pointer">Entrar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA B: CAMBIAR CLAVE CON CÓDIGO OTP ENVIADO AL CORREO -->
+      <div id="pin-change-section" class="hidden space-y-2.5">
+        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-[#0B2545] space-y-1">
+          <p class="font-extrabold">Verificación de Seguridad por Correo Electrónico</p>
+          <p>Enviamos un código de 6 dígitos a <strong id="pin-otp-target-email">mejiasmejias48@gmail.com</strong> para autorizar el cambio de clave.</p>
+          <div class="flex flex-wrap items-center justify-between gap-1 pt-1">
+            <span id="pin-otp-status-badge" class="font-bold text-emerald-800"></span>
+            <div class="flex items-center gap-1">
+              <button type="button" id="btn-resend-pin-otp" class="px-2 py-0.5 rounded-lg bg-white border border-blue-300 text-[10px] font-bold text-[#00247D] cursor-pointer">
+                ↻ Reenviar Código
+              </button>
+              <a id="btn-open-gmail-otp" href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-[#00247D] text-white text-[10px] font-bold">
+                Abrir Gmail
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="inp-pin-otp-code" class="block text-xs font-bold text-slate-700 mb-1">Código de 6 dígitos recibido en tu correo *</label>
+          <input type="text" id="inp-pin-otp-code" maxlength="6" inputmode="numeric" placeholder="Ej. 482910" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold tracking-widest text-center focus:outline-none focus:border-[#00247D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="inp-new-pin" class="block text-[11px] font-bold text-slate-700 mb-1">Nueva Clave (4-6 díg.) *</label>
+            <input type="password" id="inp-new-pin" maxlength="6" inputmode="numeric" placeholder="Nueva clave" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold tracking-widest focus:outline-none focus:border-[#00247D]" />
+          </div>
+          <div>
+            <label for="inp-confirm-new-pin" class="block text-[11px] font-bold text-slate-700 mb-1">Confirmar Clave *</label>
+            <input type="password" id="inp-confirm-new-pin" maxlength="6" inputmode="numeric" placeholder="Repetir clave" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold tracking-widest focus:outline-none focus:border-[#00247D]" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" id="btn-back-to-pin-login" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">
+            ← Volver
+          </button>
+          <button type="button" id="btn-confirm-pin-update" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">
+            ✓ Actualizar Clave
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: VISOR DE CONTRATO AUTOMÁTICO Y ENVÍO A MEJIASMEJIAS48@GMAIL  -->
+  <!-- ===================================================================== -->
+  <div id="contract-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B2545]/70 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white w-full max-w-xl rounded-2xl border border-slate-200 shadow-2xl p-4 sm:p-5 max-h-[92vh] overflow-y-auto space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="contract-modal-logo"></span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0B2545]">Contrato de Adhesión y Compromiso del San</h2>
+            <p id="contract-email-status" class="text-[11px] font-semibold text-emerald-700"></p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-contract" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer">✕</button>
+      </div>
+
+      <div id="printable-contract-area" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-800 space-y-2 leading-relaxed max-h-[55vh] overflow-y-auto"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="btn-resend-contract-email" class="px-3 py-2 rounded-xl bg-[#00247D] hover:bg-[#0B2545] text-white text-xs font-extrabold cursor-pointer">
+            ✉️ Reenviar a mejiasmejias48@gmail.com
+          </button>
+          <a id="btn-open-gmail-compose" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300">
+            📨 Abrir en Gmail
+          </a>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-copy-contract" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">
+            📋 Copiar
+          </button>
+          <button type="button" id="btn-print-contract" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">
+            🖨️ Imprimir / PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: LIBERACIÓN DE POZO (SOLO ADMINISTRADOR)                      -->
+  <!-- ===================================================================== -->
+  <div id="release-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B2545]/70 backdrop-blur-xs p-4">
+    <div id="release-modal-body" class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl p-4 sm:p-5 space-y-3"></div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-[#0B2545] text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-xl border border-white/15 max-w-[92vw] text-center"></div>
+
+  <script>
+    /* ===================================================================== */
+    /* 1. IDENTIDAD VISUAL (LOGO VECTORIAL TRICOLOR CON 8 ESTRELLAS)         */
+    /* ===================================================================== */
+    function getBrandLogoSVG(size = 36) {
+      const height = Math.round(size * 1.04);
+      const uid = 'v_' + Math.random().toString(36).slice(2, 7);
+      return `
+        <svg width="${size}" height="${height}" viewBox="0 0 120 125" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="es tu turno VENEZUELA">
+          <defs>
+            <linearGradient id="${uid}_gold" x1="12" y1="10" x2="54" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE033"/>
+              <stop offset="100%" stop-color="#F5B800"/>
+            </linearGradient>
+            <linearGradient id="${uid}_blue" x1="20" y1="44" x2="60" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0038A8"/>
+              <stop offset="100%" stop-color="#001D66"/>
+            </linearGradient>
+            <linearGradient id="${uid}_red" x1="84" y1="12" x2="52" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E62238"/>
+              <stop offset="100%" stop-color="#B90E22"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 14 H36 L58 76 L46 92 L12 14 Z" fill="url(#${uid}_gold)"/>
+          <path d="M22 44 L44 62 L64 114 H48 L22 44 Z" fill="url(#${uid}_blue)"/>
+          <path d="M84 14 H108 L64 114 H48 L84 14 Z" fill="url(#${uid}_red)"/>
+          <path d="M46 92 L64 114 L55 82 L46 92 Z" fill="#8E0919" opacity="0.55"/>
+          <g fill="#FFFFFF">
+            <circle cx="29" cy="48" r="2.1"/>
+            <circle cx="34" cy="54" r="2.1"/>
+            <circle cx="38.5" cy="61" r="2.1"/>
+            <circle cx="42" cy="69" r="2.1"/>
+            <circle cx="44.5" cy="77.5" r="2.1"/>
+            <circle cx="46" cy="86" r="2.1"/>
+            <circle cx="46.5" cy="94.5" r="2.1"/>
+            <circle cx="46" cy="103" r="2.1"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ===================================================================== */
+    /* 2. DATOS OFICIALES DE PAGO MÓVIL (ESCRITO + CÓDIGO QR VECTORIAL)      */
+    /* ===================================================================== */
+    const DEFAULT_ADMIN_EMAIL = 'mejiasmejias48@gmail.com';
+    const OFFICIAL_BCV_REFERENCE_USD = 932.09;
+    const OFFICIAL_BCV_REFERENCE_EUR = 1012.29;
+    const OFFICIAL_BCV_REF_DATE = '02/12/2026';
+
+    const OFFICIAL_RECEIVER_PM = {
+      mode: 'Pago Móvil',
+      holderType: 'Persona Natural',
+      bankCode: '0105',
+      bankName: 'Banco Mercantil',
+      bankFull: '0105 Banco Mercantil',
+      cedula: 'V-30.223.795',
+      phone: '04121381136'
+    };
+
+    function getPagoMovilQrSVG(size = 112) {
+      const seedStr = 'PM|0105|V30223795|04121381136';
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash ^= seedStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const grid = 21;
+      const cell = 4;
+      const margin = 8;
+      const vb = grid * cell + margin * 2;
+      let rects = `<rect width="${vb}" height="${vb}" rx="8" fill="#FFFFFF"/>`;
+
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) ||
+        (r < 7 && c >= grid - 7) ||
+        (r >= grid - 7 && c < 7);
+
+      const drawFinder = (r0, c0) => {
+        const x = margin + c0 * cell;
+        const y = margin + r0 * cell;
+        rects += `<rect x="${x}" y="${y}" width="${7 * cell}" height="${7 * cell}" rx="2" fill="#0B2545"/>`;
+        rects += `<rect x="${x + cell}" y="${y + cell}" width="${5 * cell}" height="${5 * cell}" rx="1" fill="#FFFFFF"/>`;
+        rects += `<rect x="${x + 2 * cell}" y="${y + 2 * cell}" width="${3 * cell}" height="${3 * cell}" rx="1" fill="#00247D"/>`;
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, grid - 7);
+      drawFinder(grid - 7, 0);
+
+      for (let r = 0; r < grid; r++) {
+        for (let c = 0; c < grid; c++) {
+          if (isFinder(r, c)) continue;
+          if (r >= 8 && r <= 12 && c >= 8 && c <= 12) continue;
+          const bit = ((hash >>> ((r * 7 + c * 13) % 24)) ^ (r * 31 + c * 17)) & 1;
+          if (bit === 1) {
+            rects += `<rect x="${margin + c * cell}" y="${margin + r * cell}" width="${cell - 0.35}" height="${cell - 0.35}" rx="0.6" fill="#0B2545"/>`;
+          }
+        }
+      }
+
+      const centerBox = margin + 8 * cell;
+      rects += `<rect x="${centerBox}" y="${centerBox}" width="${5 * cell}" height="${5 * cell}" rx="3" fill="#FFD100" stroke="#0B2545" stroke-width="1"/>`;
+      rects += `<text x="${vb / 2}" y="${vb / 2 + 3.5}" text-anchor="middle" fill="#0B2545" font-family="Inter,sans-serif" font-size="9" font-weight="900">PM</text>`;
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${vb} ${vb}" xmlns="http://www.w3.org/2000/svg" aria-label="Código QR Pago Móvil Mercantil">${rects}</svg>`;
+    }
+
+    function getPagoMovilCopyString() {
+      return `Pago Móvil · ${OFFICIAL_RECEIVER_PM.holderType}\nBanco: ${OFFICIAL_RECEIVER_PM.bankFull}\nCédula: ${OFFICIAL_RECEIVER_PM.cedula}\nTeléfono: ${OFFICIAL_RECEIVER_PM.phone}`;
+    }
+
+    /* ===================================================================== */
+    /* 3. PLANES DE SAN A TASA BCV (3 PLANES BASE + PLAN 4 CONFIGURABLE)     */
+    /* ===================================================================== */
+    const BASE_SAN_PLANS = {
+      plan1: {
+        id: 'plan1',
+        shortLabel: 'Plan 1',
+        modality: 'San-Tanda',
+        name: 'Plan 1 — San Semanal $100',
+        frequency: 'Semanal',
+        participantsCount: 5,
+        netPotUsd: 100,
+        netShareUsd: 20,
+        adminFeeUsd: 3,
+        commissionPct: '15%',
+        totalQuotaUsd: 23,
+        adminRoundUsd: 15,
+        adminCycleUsd: 75
+      },
+      plan2: {
+        id: 'plan2',
+        shortLabel: 'Plan 2',
+        modality: 'San-Tanda',
+        name: 'Plan 2 — San Quincenal $150',
+        frequency: 'Quincenal',
+        participantsCount: 5,
+        netPotUsd: 150,
+        netShareUsd: 30,
+        adminFeeUsd: 5,
+        commissionPct: '16%',
+        totalQuotaUsd: 35,
+        adminRoundUsd: 25,
+        adminCycleUsd: 125
+      },
+      plan3: {
+        id: 'plan3',
+        shortLabel: 'Plan 3',
+        modality: 'San-Tanda',
+        name: 'Plan 3 — San Quincenal $200',
+        frequency: 'Quincenal',
+        participantsCount: 5,
+        netPotUsd: 200,
+        netShareUsd: 40,
+        adminFeeUsd: 7,
+        commissionPct: '17%',
+        totalQuotaUsd: 47,
+        adminRoundUsd: 35,
+        adminCycleUsd: 175
+      }
+    };
+
+    function getAllPlans() {
+      const plans = { ...BASE_SAN_PLANS };
+      if (state && state.customPlan4 && Number(state.customPlan4.netPotUsd) > 1000) {
+        plans.plan4 = state.customPlan4;
+      }
+      return plans;
+    }
+
+    function buildCustomPlan4Object(cfg) {
+      const modality = (cfg.modality || 'Bolsa').trim();
+      const frequency = (cfg.frequency || 'Mensual').trim();
+      const participantsCount = 10;
+      const netPotUsd = Math.max(1050, Number(cfg.netPotUsd || 1200));
+      const adminFeeUsd = Math.max(1, Number(cfg.adminFeeUsd || 22));
+      const netShareUsd = Number((netPotUsd / participantsCount).toFixed(2));
+      const totalQuotaUsd = Number((netShareUsd + adminFeeUsd).toFixed(2));
+      const pctNum = netShareUsd > 0 ? Math.round((adminFeeUsd / netShareUsd) * 100) : 0;
+      const adminRoundUsd = Number((adminFeeUsd * participantsCount).toFixed(2));
+      const adminCycleUsd = Number((adminRoundUsd * participantsCount).toFixed(2));
+      const customTitle = (cfg.title || '').trim();
+      const name = customTitle || `Plan 4 — ${modality} ${frequency} $${netPotUsd.toLocaleString('en-US')}`;
+
+      return {
+        id: 'plan4',
+        shortLabel: 'Plan 4',
+        modality,
+        name,
+        frequency,
+        participantsCount,
+        netPotUsd,
+        netShareUsd,
+        adminFeeUsd,
+        commissionPct: `${pctNum}%`,
+        totalQuotaUsd,
+        adminRoundUsd,
+        adminCycleUsd,
+        isCustomPlan4: true
+      };
+    }
+
+    function makeDemoCedulaSVG(cedula, holder) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="320" height="190" viewBox="0 0 320 190">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0B2545"/>
+              <stop offset="100%" stop-color="#00247D"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="190" rx="14" fill="url(#cg)"/>
+          <rect x="12" y="12" width="296" height="166" rx="10" fill="none" stroke="rgba(255,255,255,0.35)" stroke-dasharray="5 4"/>
+          <text x="24" y="38" fill="#FFD100" font-family="Arial,sans-serif" font-size="11" font-weight="bold">REPÚBLICA BOLIVARIANA DE VENEZUELA</text>
+          <text x="24" y="56" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="bold">CÉDULA DE IDENTIDAD · ${cedula}</text>
+          <rect x="24" y="70" width="66" height="86" rx="8" fill="rgba(255,255,255,0.18)"/>
+          <circle cx="57" cy="100" r="16" fill="rgba(255,255,255,0.65)"/>
+          <path d="M35 144c4-15 14-21 22-21s18 6 22 21" fill="rgba(255,255,255,0.65)"/>
+          <text x="104" y="92" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="11" font-weight="bold">${holder}</text>
+          <text x="104" y="114" fill="#CBD5E1" font-family="Arial,sans-serif" font-size="10">DOCUMENTO DIGITALIZADO</text>
+          <text x="104" y="136" fill="#6EE7B7" font-family="Arial,sans-serif" font-size="10" font-weight="bold">KYC VERIFICADO · SAIME OK</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makeDemoSelfieSVG(initials, accent) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+          <rect width="220" height="220" rx="18" fill="#E2E8F0"/>
+          <circle cx="110" cy="110" r="82" fill="#FFFFFF" stroke="${accent}" stroke-width="5"/>
+          <circle cx="110" cy="88" r="28" fill="#94A3B8"/>
+          <path d="M58 168c7-26 28-38 52-38s45 12 52 38" fill="#64748B"/>
+          <rect x="46" y="182" width="128" height="22" rx="11" fill="${accent}"/>
+          <text x="110" y="197" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10" font-weight="bold">SELFIE VIVO · ${initials}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /* ===================================================================== */
+    /* 4. ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE             */
+    /* ===================================================================== */
+    const PREVIEW_STORAGE_KEY = 'es_tu_turno_venezuela_preview_v6';
+
+    function createInitialDemoState() {
+      const p1 = BASE_SAN_PLANS.plan1;
+      return {
+        device: 'phone',
+        activeView: 'san',
+        planId: 'plan1',
+        customPlan4: null,
+        plan4Draft: {
+          modality: 'Bolsa',
+          title: '',
+          frequency: 'Mensual',
+          netPotUsd: 1200,
+          adminFeeUsd: 22
+        },
+        groupName: `${p1.name} · Tasa BCV`,
+        netShareUsd: p1.netShareUsd,
+        adminFeeUsd: p1.adminFeeUsd,
+        totalQuotaUsd: p1.totalQuotaUsd,
+        frequency: p1.frequency,
+        bcvRateBs: OFFICIAL_BCV_REFERENCE_USD,
+        bcvSourceLabel: `BCV Oficial (${OFFICIAL_BCV_REF_DATE})`,
+        bcvAutoSyncEnabled: true,
+        ratesUpdatedAt: `${OFFICIAL_BCV_REF_DATE} · Sync BCV`,
+        currentRound: 2,
+        adminPin: '1234',
+        adminNotificationEmail: DEFAULT_ADMIN_EMAIL,
+        isAdminUnlocked: false,
+        lookupQuery: '',
+        termsAccepted: false,
+        termsAcceptedAt: '',
+        termsReceiptCode: '',
+        pinRecovery: {
+          code: '',
+          expiresAt: 0,
+          sentAt: '',
+          emailStatus: ''
+        },
+        lateFeeConfig: {
+          feeUsd: 4.00,
+          euroRateBs: OFFICIAL_BCV_REFERENCE_EUR,
+          updatedAt: `${OFFICIAL_BCV_REF_DATE} · Ref. Euro BCV`,
+          autoApplyOnLate: true
+        },
+        participants: [
+          {
+            id: 'p-1',
+            turn: 1,
+            name: 'María Alejandra Sosa',
+            cedula: 'V-24.819.302',
+            phone: '0414-5128890',
+            address: 'Miranda, Los Teques, Urb. El Paso, Calle 4, Casa 12',
+            pmBank: 'Banesco (0134)',
+            pmPhone: '0414-5128890',
+            pmId: 'V-24819302',
+            planId: 'plan1',
+            contractCode: 'ETTV-CONT-2026-001',
+            contractCreatedAt: '01/12/2026, 09:15 a. m.',
+            emailDispatchStatus: `Enviado a ${DEFAULT_ADMIN_EMAIL}`,
+            receivedPot: true,
+            releasedInfo: 'Ronda 1 · Pago Móvil Banesco Ref. #90412',
+            kycVerified: true,
+            idPhoto: makeDemoCedulaSVG('V-24.819.302', 'MARÍA A. SOSA'),
+            selfiePhoto: makeDemoSelfieSVG('MS', '#0F766E')
+          },
+          {
+            id: 'p-2',
+            turn: 2,
+            name: 'Carlos Eduardo Rivas',
+            cedula: 'V-19.405.812',
+            phone: '0424-3091144',
+            address: 'Caracas, Libertador, El Paraíso, Av. Páez, Res. Lara, Piso 6',
+            pmBank: 'Banco de Venezuela (0102)',
+            pmPhone: '0424-3091144',
+            pmId: 'V-19405812',
+            planId: 'plan1',
+            contractCode: 'ETTV-CONT-2026-002',
+            contractCreatedAt: '01/12/2026, 10:04 a. m.',
+            emailDispatchStatus: `Enviado a ${DEFAULT_ADMIN_EMAIL}`,
+            receivedPot: false,
+            releasedInfo: '',
+            kycVerified: true,
+            idPhoto: makeDemoCedulaSVG('V-19.405.812', 'CARLOS E. RIVAS'),
+            selfiePhoto: makeDemoSelfieSVG('CR', '#00247D')
+          },
+          {
+            id: 'p-3',
+            turn: 3,
+            name: 'Yelitza Coromoto Peña',
+            cedula: 'V-21.672.094',
+            phone: '0412-7749021',
+            address: 'Carabobo, Valencia, Naguanagua, Urb. La Granja, Calle 142',
+            pmBank: 'Mercantil (0105)',
+            pmPhone: '0412-7749021',
+            pmId: 'V-21672094',
+            planId: 'plan1',
+            contractCode: 'ETTV-CONT-2026-003',
+            contractCreatedAt: '01/12/2026, 11:20 a. m.',
+            emailDispatchStatus: `Enviado a ${DEFAULT_ADMIN_EMAIL}`,
+            receivedPot: false,
+            releasedInfo: '',
+            kycVerified: true,
+            idPhoto: makeDemoCedulaSVG('V-21.672.094', 'YELITZA C. PEÑA'),
+            selfiePhoto: makeDemoSelfieSVG('YP', '#0B2545')
+          },
+          {
+            id: 'p-4',
+            turn: 4,
+            name: 'José Gregorio Bastidas',
+            cedula: 'V-17.920.445',
+            phone: '0416-6203318',
+            address: 'Aragua, Maracay, Urb. Base Aragua, Edif. Samán, Apto 3B',
+            pmBank: 'Provincial (0108)',
+            pmPhone: '0416-6203318',
+            pmId: 'V-17920445',
+            planId: 'plan1',
+            contractCode: 'ETTV-CONT-2026-004',
+            contractCreatedAt: '01/12/2026, 02:10 p. m.',
+            emailDispatchStatus: `Enviado a ${DEFAULT_ADMIN_EMAIL}`,
+            receivedPot: false,
+            releasedInfo: '',
+            kycVerified: true,
+            idPhoto: makeDemoCedulaSVG('V-17.920.445', 'JOSÉ G. BASTIDAS'),
+            selfiePhoto: makeDemoSelfieSVG('JB', '#1E3A8A')
+          },
+          {
+            id: 'p-5',
+            turn: 5,
+            name: 'Gabriela Valentina Méndez',
+            cedula: 'V-27.108.556',
+            phone: '0426-8812045',
+            address: 'Zulia, Maracaibo, Sector 18 de Octubre, Calle 66, Casa 29',
+            pmBank: 'BNC (0191)',
+            pmPhone: '0426-8812045',
+            pmId: 'V-27108556',
+            planId: 'plan1',
+            contractCode: 'ETTV-CONT-2026-005',
+            contractCreatedAt: '01/12/2026, 04:45 p. m.',
+            emailDispatchStatus: `Enviado a ${DEFAULT_ADMIN_EMAIL}`,
+            receivedPot: false,
+            releasedInfo: '',
+            kycVerified: true,
+            idPhoto: makeDemoCedulaSVG('V-27.108.556', 'GABRIELA V. MÉNDEZ'),
+            selfiePhoto: makeDemoSelfieSVG('GM', '#0F766E')
+          }
+        ],
+        roundPayments: {
+          1: { 'p-1': 'paid', 'p-2': 'paid', 'p-3': 'paid', 'p-4': 'paid', 'p-5': 'paid' },
+          2: { 'p-1': 'paid', 'p-2': 'late', 'p-3': 'paid', 'p-4': 'pending', 'p-5': 'paid' }
+        },
+        lateFeeExemptions: {},
+        kycRequests: [
+          {
+            id: 'kyc-201',
+            name: 'Dayana Carolina Briceño',
+            cedula: 'V-26.741.890',
+            phone: '0414-9021177',
+            address: 'Lara, Barquisimeto, Urb. Nueva Segovia, Carrera 2, Casa 18',
+            pmBank: 'Banesco (0134)',
+            pmPhone: '0414-9021177',
+            pmId: 'V-26741890',
+            planId: 'plan2',
+            contractCode: 'ETTV-CONT-2026-201',
+            contractCreatedAt: '02/12/2026, 08:15 a. m.',
+            emailDispatchStatus: `Enviado a ${DEFAULT_ADMIN_EMAIL}`,
+            status: 'pending',
+            rejectionNote: '',
+            termsAccepted: true,
+            idPhoto: makeDemoCedulaSVG('V-26.741.890', 'DAYANA C. BRICEÑO'),
+            selfiePhoto: makeDemoSelfieSVG('DB', '#00247D')
+          }
+        ],
+        kycWizard: {
+          step: 1,
+          planId: 'plan1',
+          name: '',
+          cedula: '',
+          phone: '',
+          address: '',
+          pmBank: 'Banesco (0134)',
+          pmPhone: '',
+          pmId: '',
+          idPhoto: makeDemoCedulaSVG('V-30.118.442', 'NUEVO PARTICIPANTE'),
+          selfiePhoto: makeDemoSelfieSVG('BIO', '#0F766E'),
+          cameraOn: false,
+          acceptedTerms: false
+        }
+      };
+    }
+
+    let state = loadPersistedState();
+    let logoTapCounter = 0;
+    let logoTapTimeout = null;
+    let activeMediaStream = null;
+    let activeContractRecord = null;
+    let pinOtpCountdownInterval = null;
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(PREVIEW_STORAGE_KEY);
+        if (!raw) return createInitialDemoState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialDemoState();
+        return {
+          ...base,
+          ...parsed,
+          plan4Draft: { ...base.plan4Draft, ...(parsed.plan4Draft || {}) },
+          lateFeeConfig: { ...base.lateFeeConfig, ...(parsed.lateFeeConfig || {}) },
+          pinRecovery: { ...base.pinRecovery, ...(parsed.pinRecovery || {}) },
+          kycWizard: { ...base.kycWizard, ...(parsed.kycWizard || {}), cameraOn: false }
+        };
+      } catch (e) {
+        return createInitialDemoState();
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(message, icon = '✓') {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = `${icon} ${message}`;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtUsd(amount) {
+      return '$' + Number(amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtBs(amount) {
+      return Number(amount || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs';
+    }
+
+    function getActivePlan() {
+      const all = getAllPlans();
+      return all[state.planId] || all.plan1;
+    }
+
+    function getLateFeeBs() {
+      return Number(state.lateFeeConfig.feeUsd || 4) * Number(state.lateFeeConfig.euroRateBs || OFFICIAL_BCV_REFERENCE_EUR);
+    }
+
+    function ensureRoundPayments(round) {
+      if (!state.roundPayments[round]) {
+        state.roundPayments[round] = {};
+      }
+      state.participants.forEach((p) => {
+        if (!state.roundPayments[round][p.id]) {
+          state.roundPayments[round][p.id] = 'pending';
+        }
+      });
+      return state.roundPayments[round];
+    }
+
+    function isLateFeeExempt(round, participantId) {
+      return Boolean(state.lateFeeExemptions[`${round}_${participantId}`]);
+    }
+
+    /* ===================================================================== */
+    /* 5. ACTUALIZACIÓN AUTOMÁTICA DE TASA DEL BANCO CENTRAL DE VENEZUELA    */
+    /* ===================================================================== */
+    async function syncOfficialBcvRate(silent = true) {
+      const nowLabel = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+      const endpoints = [
+        'https://ve.dolarapi.com/v1/dolares/oficial',
+        'https://pydolarve.org/api/v2/dollar?monitor=bcv'
+      ];
+
+      let fetchedUsd = null;
+      for (const url of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3200);
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const candidate = Number(data?.promedio || data?.price || data?.monitors?.usd?.price);
+          if (candidate && candidate > 10) {
+            fetchedUsd = candidate;
+            break;
+          }
+        } catch (err) {}
+      }
+
+      if (fetchedUsd) {
+        const ratio = OFFICIAL_BCV_REFERENCE_EUR / OFFICIAL_BCV_REFERENCE_USD;
+        state.bcvRateBs = Number(fetchedUsd.toFixed(2));
+        state.lateFeeConfig.euroRateBs = Number((fetchedUsd * ratio).toFixed(2));
+        state.bcvSourceLabel = 'BCV Oficial en Línea';
+        state.ratesUpdatedAt = `Hoy ${nowLabel} · BCV Auto`;
+        state.lateFeeConfig.updatedAt = `Hoy ${nowLabel} · Euro BCV`;
+        persistState();
+        renderAll();
+        if (!silent) showToast(`Tasa BCV actualizada automáticamente: ${fmtBs(state.bcvRateBs)}`, '🇻🇪');
+      } else {
+        state.bcvRateBs = Number(state.bcvRateBs || OFFICIAL_BCV_REFERENCE_USD);
+        state.bcvSourceLabel = `BCV Oficial (${OFFICIAL_BCV_REF_DATE})`;
+        state.ratesUpdatedAt = `${OFFICIAL_BCV_REF_DATE} · ${nowLabel} (BCV)`;
+        persistState();
+        renderAll();
+        if (!silent) showToast(`Tasa BCV verificada: ${fmtBs(state.bcvRateBs)}`, '🇻🇪');
+      }
+    }
+
+    /* ===================================================================== */
+    /* 6. GENERACIÓN Y ENVÍO AUTOMÁTICO DE CONTRATO A MEJIASMEJIAS48@GMAIL   */
+    /* ===================================================================== */
+    function buildContractPlainText(applicant) {
+      const allPlans = getAllPlans();
+      const plan = allPlans[applicant.planId] || getActivePlan();
+      const quotaBs = plan.totalQuotaUsd * state.bcvRateBs;
+      const potBs = plan.netPotUsd * state.bcvRateBs;
+      const moraBs = getLateFeeBs();
+      const nowStr = applicant.contractCreatedAt || new Date().toLocaleString('es-VE');
+
+      return [
+        '============================================================',
+        '   ES TU TURNO VENEZUELA — CONTRATO DE TÉRMINOS Y COMPROMISO',
+        '============================================================',
+        `Código de Contrato: ${applicant.contractCode}`,
+        `Fecha y Hora de Emisión: ${nowStr}`,
+        '',
+        '1. DATOS DEL PARTICIPANTE VERIFICADO (KYC)',
+        `   - Nombre Completo: ${applicant.name}`,
+        `   - Cédula de Identidad: ${applicant.cedula}`,
+        `   - Teléfono WhatsApp: ${applicant.phone}`,
+        `   - Dirección de Vivienda: ${applicant.address}`,
+        `   - Pago Móvil del Participante: ${applicant.pmBank} | Tel: ${applicant.pmPhone} | C.I.: ${applicant.pmId}`,
+        '   - Validación Biométrica y Cédula: APROBADA / ADJUNTA',
+        '',
+        '2. PLAN SUSCRITO Y COMPROMISO DE PAGO (TASA BCV)',
+        `   - Plan Seleccionado: ${plan.name} (${plan.frequency} · ${plan.participantsCount} participantes)`,
+        `   - Cuota por Ronda: ${fmtUsd(plan.totalQuotaUsd)} a tasa BCV (${fmtBs(quotaBs)} a tasa ${state.bcvRateBs.toFixed(2)} Bs/$)`,
+        `   - Desglose de Cuota: ${fmtUsd(plan.netShareUsd)} aporte al pozo + ${fmtUsd(plan.adminFeeUsd)} interés operativo`,
+        `   - Pozo a Recibir en su Turno: ${fmtUsd(plan.netPotUsd)} a tasa BCV (${fmtBs(potBs)})`,
+        '',
+        '3. DATOS BANCARIOS OFICIALES PARA EL PAGO DE CUOTAS',
+        `   - Modalidad: ${OFFICIAL_RECEIVER_PM.mode} (${OFFICIAL_RECEIVER_PM.holderType})`,
+        `   - Banco: ${OFFICIAL_RECEIVER_PM.bankFull}`,
+        `   - Cédula: ${OFFICIAL_RECEIVER_PM.cedula}`,
+        `   - Teléfono: ${OFFICIAL_RECEIVER_PM.phone}`,
+        '',
+        '4. CLÁUSULA DE MORA POR RETRASO (TASA EURO DEL DÍA)',
+        `   - En caso de demora en el pago de la cuota correspondiente, el participante`,
+        `     se compromete a cancelar una comisión extra de ${fmtUsd(state.lateFeeConfig.feeUsd)} calculada a la`,
+        `     Tasa Euro del día vigente (${Number(state.lateFeeConfig.euroRateBs).toFixed(2)} Bs/€ = ${fmtBs(moraBs)}).`,
+        '',
+        '5. COMPROMISO IRREVOCABLE DE CONTINUIDAD',
+        '   - El participante declara aceptar los Términos y Condiciones (v1.0 - 2026) de',
+        '     es tu turno VENEZUELA y se compromete de forma irrevocable a cancelar todas las',
+        '     cuotas restantes hasta culminar el ciclo completo, especialmente tras haber cobrado',
+        '     el pozo asignado a su turno.',
+        '============================================================'
+      ].join('\n');
+    }
+
+    async function dispatchContractEmailToAdmin(applicant, notifyToast = true) {
+      const targetEmail = (state.adminNotificationEmail || DEFAULT_ADMIN_EMAIL).trim() || DEFAULT_ADMIN_EMAIL;
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+      const contractText = buildContractPlainText(applicant);
+      const allPlans = getAllPlans();
+      const plan = allPlans[applicant.planId] || getActivePlan();
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `Nuevo Contrato San (${applicant.contractCode}) — ${applicant.name} (${applicant.cedula})`,
+            _template: 'box',
+            _captcha: 'false',
+            Plataforma: 'es tu turno VENEZUELA',
+            Codigo_Contrato: applicant.contractCode,
+            Participante: applicant.name,
+            Cedula: applicant.cedula,
+            Telefono: applicant.phone,
+            Direccion_Vivienda: applicant.address,
+            Pago_Movil_Participante: `${applicant.pmBank} · ${applicant.pmPhone} · ${applicant.pmId}`,
+            Cuenta_Receptora_San: `${OFFICIAL_RECEIVER_PM.bankFull} · ${OFFICIAL_RECEIVER_PM.cedula} · ${OFFICIAL_RECEIVER_PM.phone}`,
+            Plan_Elegido: `${plan.name} (${plan.participantsCount} pers. · Cuota ${fmtUsd(plan.totalQuotaUsd)} BCV)`,
+            Contrato_Completo: contractText
+          })
+        });
+
+        if (response.ok) {
+          applicant.emailDispatchStatus = `Enviado automáticamente a ${targetEmail}`;
+          persistState();
+          if (notifyToast) showToast(`Contrato enviado a ${targetEmail}`, '📧');
+          return true;
+        }
+      } catch (err) {}
+
+      applicant.emailDispatchStatus = `Listo para envío directo a ${targetEmail}`;
+      persistState();
+      if (notifyToast) showToast(`Contrato generado y listo para ${targetEmail}`, '📄');
+      return false;
+    }
+
+    function openContractModal(applicant) {
+      activeContractRecord = applicant;
+      const targetEmail = (state.adminNotificationEmail || DEFAULT_ADMIN_EMAIL).trim() || DEFAULT_ADMIN_EMAIL;
+      const modal = document.getElementById('contract-modal');
+      const logoSlot = document.getElementById('contract-modal-logo');
+      const statusEl = document.getElementById('contract-email-status');
+      const area = document.getElementById('printable-contract-area');
+      const gmailLink = document.getElementById('btn-open-gmail-compose');
+      const resendBtn = document.getElementById('btn-resend-contract-email');
+
+      if (logoSlot) logoSlot.innerHTML = getBrandLogoSVG(30);
+      if (statusEl) statusEl.textContent = `📧 Destinatario: ${targetEmail} (${applicant.emailDispatchStatus || 'Generado'})`;
+      if (resendBtn) resendBtn.textContent = `✉️ Reenviar a ${targetEmail}`;
+
+      const plain = buildContractPlainText(applicant);
+      const subject = encodeURIComponent(`Contrato San (${applicant.contractCode}) — ${applicant.name}`);
+      const body = encodeURIComponent(plain);
+      if (gmailLink) {
+        gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`;
+      }
+
+      if (area) {
+        area.innerHTML = `<pre class="whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-slate-800">${escapeHTML(plain)}</pre>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContractModal() {
+      const modal = document.getElementById('contract-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ===================================================================== */
+    /* 7. CAMBIO / RECUPERACIÓN DE CLAVE PIN CON CÓDIGO AL CORREO            */
+    /* ===================================================================== */
+    async function sendPinRecoveryOtpToEmail(isResend = false) {
+      const targetEmail = (state.adminNotificationEmail || DEFAULT_ADMIN_EMAIL).trim() || DEFAULT_ADMIN_EMAIL;
+      const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      const expiresAt = Date.now() + 10 * 60 * 1000;
+      const sentAt = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+
+      state.pinRecovery = {
+        code: otpCode,
+        expiresAt,
+        sentAt,
+        emailStatus: `Enviando a ${targetEmail}...`
+      };
+      persistState();
+      updatePinOtpUI();
+
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+      const emailBody = [
+        'es tu turno VENEZUELA — Código de Verificación para Cambio de Clave',
+        '',
+        `Tu código de seguridad de 6 dígitos es: ${otpCode}`,
+        `Hora de solicitud: ${sentAt} (Válido por 10 minutos).`,
+        '',
+        'Ingresa este código en la aplicación para establecer tu nueva clave PIN privada.'
+      ].join('\n');
+
+      const gmailBtn = document.getElementById('btn-open-gmail-otp');
+      if (gmailBtn) {
+        gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent('Código de seguridad (' + otpCode + ') — es tu turno VENEZUELA')}&body=${encodeURIComponent(emailBody)}`;
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `Código de Seguridad (${otpCode}) — Cambio de Clave es tu turno VENEZUELA`,
+            _template: 'box',
+            _captcha: 'false',
+            Plataforma: 'es tu turno VENEZUELA',
+            Codigo_Verificacion_OTP: otpCode,
+            Validez: '10 minutos',
+            Detalle: emailBody
+          })
+        });
+        if (res.ok) {
+          state.pinRecovery.emailStatus = `✓ Enviado a ${targetEmail} (${sentAt})`;
+        } else {
+          state.pinRecovery.emailStatus = `✓ Código generado para ${targetEmail}`;
+        }
+      } catch (err) {
+        state.pinRecovery.emailStatus = `✓ Código listo para ${targetEmail}`;
+      }
+
+      persistState();
+      updatePinOtpUI();
+      showToast(isResend ? `Nuevo código enviado a ${targetEmail}` : `Código de 6 dígitos enviado a ${targetEmail}`, '🔑');
+    }
+
+    function updatePinOtpUI() {
+      const targetEmail = (state.adminNotificationEmail || DEFAULT_ADMIN_EMAIL).trim() || DEFAULT_ADMIN_EMAIL;
+      const targetEl = document.getElementById('pin-otp-target-email');
+      const statusEl = document.getElementById('pin-otp-status-badge');
+      if (targetEl) targetEl.textContent = targetEmail;
+
+      clearInterval(pinOtpCountdownInterval);
+      const tick = () => {
+        if (!statusEl) return;
+        const remMs = (state.pinRecovery.expiresAt || 0) - Date.now();
+        if (remMs <= 0) {
+          statusEl.textContent = '⚠️ Código expirado · Pulsa Reenviar';
+          clearInterval(pinOtpCountdownInterval);
+          return;
+        }
+        const mins = Math.floor(remMs / 60000);
+        const secs = Math.floor((remMs % 60000) / 1000);
+        statusEl.textContent = `${state.pinRecovery.emailStatus || 'Código activo'} · ${mins}:${String(secs).padStart(2, '0')}`;
+      };
+      tick();
+      pinOtpCountdownInterval = setInterval(tick, 1000);
+    }
+
+    function switchPinModalMode(mode) {
+      const loginSec = document.getElementById('pin-login-section');
+      const changeSec = document.getElementById('pin-change-section');
+      const titleEl = document.getElementById('pin-modal-title');
+      const subEl = document.getElementById('pin-modal-subtitle');
+
+      if (mode === 'change') {
+        loginSec.classList.add('hidden');
+        changeSec.classList.remove('hidden');
+        titleEl.textContent = 'Modificar Clave Privada';
+        subEl.textContent = 'Confirma el código enviado a tu correo';
+        document.getElementById('inp-pin-otp-code').value = '';
+        document.getElementById('inp-new-pin').value = '';
+        document.getElementById('inp-confirm-new-pin').value = '';
+        sendPinRecoveryOtpToEmail(false);
+        setTimeout(() => document.getElementById('inp-pin-otp-code')?.focus(), 80);
+      } else {
+        clearInterval(pinOtpCountdownInterval);
+        changeSec.classList.add('hidden');
+        loginSec.classList.remove('hidden');
+        titleEl.textContent = 'Acceso Privado';
+        subEl.textContent = 'Ingresa tu clave PIN de 4 a 6 dígitos';
+        document.getElementById('inp-admin-pin').value = '';
+        setTimeout(() => document.getElementById('inp-admin-pin')?.focus(), 80);
+      }
+    }
+
+    function confirmAdminPinUpdate() {
+      const enteredOtp = (document.getElementById('inp-pin-otp-code')?.value || '').trim();
+      const newPin = (document.getElementById('inp-new-pin')?.value || '').trim();
+      const confirmPin = (document.getElementById('inp-confirm-new-pin')?.value || '').trim();
+
+      if (!state.pinRecovery.code || Date.now() > state.pinRecovery.expiresAt) {
+        showToast('El código expiró. Pulsa Reenviar Código.', '⚠️');
+        return;
+      }
+      if (enteredOtp !== state.pinRecovery.code) {
+        showToast('El código de 6 dígitos no coincide con el enviado al correo.', '⚠️');
+        return;
+      }
+      if (!/^\d{4,6}$/.test(newPin)) {
+        showToast('La nueva clave debe tener entre 4 y 6 números.', '⚠️');
+        return;
+      }
+      if (newPin !== confirmPin) {
+        showToast('Las claves nuevas no coinciden.', '⚠️');
+        return;
+      }
+
+      state.adminPin = newPin;
+      state.isAdminUnlocked = true;
+      state.activeView = 'admin';
+      state.pinRecovery = { code: '', expiresAt: 0, sentAt: '', emailStatus: '' };
+      persistState();
+      closePinModal();
+      renderAll();
+      showToast('Clave PIN actualizada correctamente.', '🔐');
+    }
+
+    /* ===================================================================== */
+    /* 8. TÉRMINOS Y CONDICIONES (OBLIGATORIO AL INSTALAR / ABRIR)           */
+    /* ===================================================================== */
+    function renderLegalModalContent() {
+      const body = document.getElementById('terms-legal-body');
+      const logoSlot = document.getElementById('terms-modal-logo');
+      const receiptBanner = document.getElementById('terms-receipt-banner');
+      const closeBtn = document.getElementById('btn-close-terms');
+      const chk = document.getElementById('chk-terms-accept');
+      const moraBs = getLateFeeBs();
+
+      if (logoSlot) logoSlot.innerHTML = getBrandLogoSVG(30);
+      if (chk) chk.checked = Boolean(state.termsAccepted);
+      if (closeBtn) closeBtn.style.display = state.termsAccepted ? 'inline-flex' : 'none';
+
+      if (receiptBanner) {
+        if (state.termsAccepted && state.termsReceiptCode) {
+          receiptBanner.classList.remove('hidden');
+          receiptBanner.innerHTML = `<strong>Comprobante Digital Activo:</strong> <code>${escapeHTML(state.termsReceiptCode)}</code> · Aceptado: ${escapeHTML(state.termsAcceptedAt)}`;
+        } else {
+          receiptBanner.classList.add('hidden');
+        }
+      }
+
+      if (body) {
+        body.innerHTML = `
+          <p><strong>1. Naturaleza de la Plataforma:</strong> <strong>es tu turno VENEZUELA</strong> es una herramienta tecnológica para organizar rondas de ahorro colaborativo (San, Tanda o Susu). No es una entidad bancaria ni capta fondos bajo supervisión de SUDEBAN.</p>
+          <p><strong>2. Planes Vigentes (Monto + Interés Operativo a Tasa BCV):</strong></p>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li><strong>Plan 1 (Semanal $100 · 5 personas):</strong> Cuota <strong>$23.00 BCV</strong> ($20.00 pozo + $3.00 interés operativo).</li>
+            <li><strong>Plan 2 (Quincenal $150 · 5 personas):</strong> Cuota <strong>$35.00 BCV</strong> ($30.00 pozo + $5.00 interés operativo).</li>
+            <li><strong>Plan 3 (Quincenal $200 · 5 personas):</strong> Cuota <strong>$47.00 BCV</strong> ($40.00 pozo + $7.00 interés operativo).</li>
+            ${state.customPlan4 ? `<li><strong>${escapeHTML(state.customPlan4.name)} (10 personas):</strong> Cuota <strong>${fmtUsd(state.customPlan4.totalQuotaUsd)} BCV</strong> (${fmtUsd(state.customPlan4.netShareUsd)} pozo + ${fmtUsd(state.customPlan4.adminFeeUsd)} interés operativo).</li>` : ''}
+          </ul>
+          <p><strong>3. Cuenta Oficial Receptora de Cuotas:</strong> Pago Móvil · Persona Natural · <strong>0105 Banco Mercantil</strong> · C.I. <strong>V-30.223.795</strong> · Teléfono <strong>04121381136</strong>.</p>
+          <p><strong>4. Penalización por Mora ($4.00 USD a Tasa Euro del Día):</strong> Todo participante que se atrase con su pago mensual o de ronda cancelará una comisión extra de <strong>${fmtUsd(state.lateFeeConfig.feeUsd)} calculada a la Tasa Euro del día vigente</strong> (${Number(state.lateFeeConfig.euroRateBs).toFixed(2)} Bs/€ = <strong>${fmtBs(moraBs)}</strong>).</p>
+          <p><strong>5. Validación KYC y Contrato Automático:</strong> Al registrarse con cédula de identidad, selfie biométrica, dirección de vivienda y datos de Pago Móvil, la app genera automáticamente un contrato individual de compromiso.</p>
+        `;
+      }
+    }
+
+    function openTermsModal(forceOnboarding = false) {
+      if (forceOnboarding) {
+        state.termsAccepted = false;
+      }
+      renderLegalModalContent();
+      const modal = document.getElementById('terms-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTermsModal() {
+      if (!state.termsAccepted) {
+        showToast('Debes aceptar los Términos y Condiciones para ingresar.', '⚠️');
+        return;
+      }
+      const modal = document.getElementById('terms-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ===================================================================== */
+    /* 9. ACCESO SECRETO DEL ADMINISTRADOR (5 TOQUES LOGO / #ADMIN / ATAJO)  */
+    /* ===================================================================== */
+    function openPinModal(startInChangeMode = false) {
+      const modal = document.getElementById('pin-modal');
+      const logoSlot = document.getElementById('pin-modal-logo');
+      if (logoSlot) logoSlot.innerHTML = getBrandLogoSVG(30);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchPinModalMode(startInChangeMode ? 'change' : 'login');
+    }
+
+    function closePinModal() {
+      clearInterval(pinOtpCountdownInterval);
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSecretLogoTap() {
+      logoTapCounter += 1;
+      clearTimeout(logoTapTimeout);
+      logoTapTimeout = setTimeout(() => {
+        logoTapCounter = 0;
+      }, 2500);
+
+      if (logoTapCounter >= 5) {
+        logoTapCounter = 0;
+        openPinModal(false);
+      }
+    }
+
+    function verifyPinAndUnlock() {
+      const input = document.getElementById('inp-admin-pin');
+      const val = (input ? input.value : '').trim();
+      if (val === state.adminPin) {
+        state.isAdminUnlocked = true;
+        state.activeView = 'admin';
+        persistState();
+        closePinModal();
+        renderAll();
+        showToast('Sesión privada desbloqueada.', '🛡️');
+      } else {
+        showToast('Clave PIN incorrecta.', '⚠️');
+      }
+    }
+
+    function lockAdminAndHide() {
+      state.isAdminUnlocked = false;
+      if (state.activeView === 'admin') {
+        state.activeView = 'san';
+      }
+      persistState();
+      renderAll();
+      showToast('Vista pública limpia restaurada.', '🔒');
+    }
+
+    /* ===================================================================== */
+    /* 10. RENDERIZADO DE LA APLICACIÓN (TELÉFONO Y GOOGLE CHROME)           */
+    /* ===================================================================== */
+    function buildAppHTML(isDesktop = false) {
+      const plan = getActivePlan();
+      const pendingKycCount = state.kycRequests.filter((r) => r.status === 'pending').length;
+
+      const navHTML = state.isAdminUnlocked
+        ? `
+          <nav class="grid grid-cols-3 gap-1.5 bg-slate-200/80 p-1 rounded-xl shrink-0">
+            <button type="button" data-app-tab="san" class="py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${state.activeView === 'san' ? 'bg-white text-[#0B2545] shadow-2xs' : 'text-slate-600'}">
+              📊 El San
+            </button>
+            <button type="button" data-app-tab="kyc" class="py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${state.activeView === 'kyc' ? 'bg-white text-[#0B2545] shadow-2xs' : 'text-slate-600'}">
+              🪪 Registro KYC
+            </button>
+            <button type="button" data-app-tab="admin" class="py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${state.activeView === 'admin' ? 'bg-[#0B2545] text-white shadow-2xs' : 'text-slate-600'}">
+              🛡️ Gestión (${pendingKycCount})
+            </button>
+          </nav>
+        `
+        : `
+          <nav class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-xl shrink-0">
+            <button type="button" data-app-tab="san" class="py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${state.activeView === 'san' ? 'bg-white text-[#0B2545] shadow-2xs' : 'text-slate-600'}">
+              📊 El San y Cuotas
+            </button>
+            <button type="button" data-app-tab="kyc" class="py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${state.activeView === 'kyc' ? 'bg-white text-[#0B2545] shadow-2xs' : 'text-slate-600'}">
+              🪪 Registrarme (KYC)
+            </button>
+          </nav>
+        `;
+
+      let viewContent = '';
+      if (state.activeView === 'kyc') {
+        viewContent = buildKycViewHTML();
+      } else if (state.activeView === 'admin' && state.isAdminUnlocked) {
+        viewContent = buildAdminViewHTML();
+      } else {
+        viewContent = buildSanPublicViewHTML(isDesktop);
+      }
+
+      return `
+        <div class="p-3 sm:p-4 space-y-3 flex-1 flex flex-col">
+          <!-- Cabecera Interna de la App -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 px-3 py-2.5 flex items-center justify-between gap-2 shadow-2xs shrink-0">
+            <button type="button" class="secret-logo-btn flex items-center gap-2 text-left select-none cursor-pointer focus:outline-none" title="es tu turno VENEZUELA">
+              ${getBrandLogoSVG(34)}
+              <div class="leading-none">
+                <div class="text-sm font-extrabold text-[#0B2545] tracking-tight">es tu turno</div>
+                <div class="text-[10px] font-black text-[#00247D] tracking-widest mt-0.5">VENEZUELA</div>
+              </div>
+            </button>
+
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
+              <button type="button" data-action="sync-bcv" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#00247D] text-[10px] font-extrabold cursor-pointer" title="Sincronizar tasa oficial del Banco Central de Venezuela">
+                🇻🇪 BCV ${state.bcvRateBs.toFixed(2)} ↻
+              </button>
+              <button type="button" data-action="open-terms" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer">
+                📜 Términos
+              </button>
+              ${state.isAdminUnlocked ? `
+                <button type="button" data-action="lock-admin" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#CF142B] text-[10px] font-extrabold cursor-pointer">
+                  🔒 Salir
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${navHTML}
+
+          <div class="flex-1 space-y-3">
+            ${viewContent}
+          </div>
+
+          <!-- Pie de página discreto (sin menciones de administrador) -->
+          <footer class="pt-1 pb-2 text-center text-[10px] text-slate-400">
+            es tu turno VENEZUELA · Plan activo: ${escapeHTML(plan.name)} · Tasa BCV ${state.bcvRateBs.toFixed(2)} Bs/$
+          </footer>
+        </div>
+      `;
+    }
+
+    /* ===================================================================== */
+    /* VISTA 1: PANEL PÚBLICO DEL PARTICIPANTE (MONTO + INTERÉS Y QR PAGO)   */
+    /* ===================================================================== */
+    function buildSanPublicViewHTML(isDesktop) {
+      const plan = getActivePlan();
+      const roundMap = ensureRoundPayments(state.currentRound);
+      const quotaBs = plan.totalQuotaUsd * state.bcvRateBs;
+      const potBs = plan.netPotUsd * state.bcvRateBs;
+      const moraBs = getLateFeeBs();
+      const beneficiary = state.participants.find((p) => p.turn === state.currentRound) || state.participants[0];
+
+      let paidCount = 0;
+      state.participants.forEach((p) => {
+        if (roundMap[p.id] === 'paid') paidCount += 1;
+      });
+
+      const q = (state.lookupQuery || '').trim().toLowerCase();
+      let lookupHTML = `<p class="text-[11px] text-slate-500">Consulta tu turno, cuota + interés operativo en Bolívares o el estado de tu solicitud KYC.</p>`;
+      if (q) {
+        const member = state.participants.find((p) => p.cedula.toLowerCase().includes(q) || p.name.toLowerCase().includes(q));
+        if (member) {
+          const st = roundMap[member.id] || 'pending';
+          const exempt = isLateFeeExempt(state.currentRound, member.id);
+          const applyMora = st === 'late' && state.lateFeeConfig.autoApplyOnLate && !exempt;
+          const totalDueBs = st === 'paid' ? 0 : quotaBs + (applyMora ? moraBs : 0);
+
+          const badge = st === 'paid'
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">Pagado Ronda ${state.currentRound}</span>`
+            : st === 'late'
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">Atrasado · Mora ${fmtBs(moraBs)}</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Pendiente Ronda ${state.currentRound}</span>`;
+
+          lookupHTML = `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <strong class="text-[#0B2545]">${escapeHTML(member.name)}</strong>
+                  <span class="block text-[11px] text-slate-500">${escapeHTML(member.cedula)} · Turno #${member.turn}</span>
+                </div>
+                ${badge}
+              </div>
+              <p class="text-[11px] text-slate-700 leading-relaxed">
+                Cuota: <strong>${fmtUsd(plan.totalQuotaUsd)}</strong> (${fmtUsd(plan.netShareUsd)} pozo + ${fmtUsd(plan.adminFeeUsd)} interés) = <strong>${fmtBs(quotaBs)}</strong><br/>
+                ${applyMora ? `<span class="text-[#CF142B] font-bold">Recargo por demora ($4.00 a tasa Euro ${Number(state.lateFeeConfig.euroRateBs).toFixed(2)} Bs/€): +${fmtBs(moraBs)}</span><br/>` : ''}
+                Total a pagar en esta ronda: <strong>${fmtBs(totalDueBs)}</strong> · Pozo: ${member.receivedPot ? 'Ya entregado' : 'Programado Turno #' + member.turn}
+              </p>
+            </div>
+          `;
+        } else {
+          const req = state.kycRequests.find((r) => r.cedula.toLowerCase().includes(q) || r.name.toLowerCase().includes(q));
+          if (req) {
+            const badge = req.status === 'approved'
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">Aprobado</span>`
+              : req.status === 'rejected'
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">Rechazado</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">En Revisión KYC</span>`;
+            lookupHTML = `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+                <div class="flex items-center justify-between">
+                  <strong class="text-[#0B2545]">${escapeHTML(req.name)}</strong>
+                  ${badge}
+                </div>
+                <p class="text-[11px] text-slate-600">Cédula ${escapeHTML(req.cedula)} · Contrato: <code>${escapeHTML(req.contractCode)}</code></p>
+              </div>
+            `;
+          } else {
+            lookupHTML = `<p class="text-[11px] text-slate-500">Sin resultados para "<strong>${escapeHTML(state.lookupQuery)}</strong>". Puedes registrarte en <em>Registrarme (KYC)</em>.</p>`;
+          }
+        }
+      }
+
+      const plansList = Object.values(getAllPlans());
+
+      return `
+        <div class="space-y-3 view-enter">
+          <!-- Selector de los Planes (Monto + Interés operativo a Tasa BCV) -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">Planes Disponibles (Tasa BCV)</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${plan.frequency} · ${plan.participantsCount} cupos</span>
+            </div>
+
+            <div class="grid ${isDesktop ? (plansList.length >= 4 ? 'grid-cols-2' : 'grid-cols-3') : 'grid-cols-1'} gap-2">
+              ${plansList.map((p) => {
+                const selected = p.id === state.planId;
+                return `
+                  <button type="button" data-select-plan="${p.id}" class="p-3 rounded-xl border text-left transition cursor-pointer ${selected ? 'border-[#00247D] bg-[#eef4fb] ring-2 ring-[#00247D]/15' : 'border-slate-200 bg-slate-50/70 hover:bg-white'}">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-xs font-extrabold text-[#0B2545]">${escapeHTML(p.name)}</span>
+                      ${selected ? `<span class="text-[10px] font-extrabold text-[#00247D] shrink-0">● Activo</span>` : `<span class="text-[10px] font-bold text-slate-500 shrink-0">${p.participantsCount} pers.</span>`}
+                    </div>
+                    <p class="mt-1 text-base font-black text-[#00247D]">Cuota ${fmtUsd(p.totalQuotaUsd)} <span class="text-[11px] font-bold text-slate-600">(${fmtBs(p.totalQuotaUsd * state.bcvRateBs)})</span></p>
+                    <p class="mt-0.5 text-[11px] text-slate-600">
+                      Pozo a recibir: <strong>${fmtUsd(p.netPotUsd)}</strong> (${fmtBs(p.netPotUsd * state.bcvRateBs)}) · Aporte ${fmtUsd(p.netShareUsd)} + ${fmtUsd(p.adminFeeUsd)} interés · <strong>${p.participantsCount} personas</strong>
+                    </p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Datos Oficiales de Pago Móvil (Escrito + Código QR) -->
+          <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#0B2545] to-[#00247D] text-white shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFD100] text-[#0B2545]">
+                  Cuenta Oficial para Cancelar Cuotas
+                </span>
+                <h3 class="mt-1 text-xs sm:text-sm font-extrabold">Pago Móvil · Persona Natural</h3>
+              </div>
+              <button type="button" data-action="copy-official-pm" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-bold cursor-pointer">
+                📋 Copiar Datos
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 bg-white/10 border border-white/15 rounded-xl p-2.5">
+              <div class="bg-white p-1.5 rounded-xl shrink-0 shadow-xs">
+                ${getPagoMovilQrSVG(96)}
+              </div>
+              <div class="text-xs space-y-1 leading-snug">
+                <div><span class="text-slate-300 text-[10px] uppercase font-bold block">Banco</span><strong class="text-sm text-[#FFD100]">${OFFICIAL_RECEIVER_PM.bankFull}</strong></div>
+                <div><span class="text-slate-300 text-[10px] uppercase font-bold block">Cédula · Titular</span><strong>${OFFICIAL_RECEIVER_PM.cedula}</strong> · ${OFFICIAL_RECEIVER_PM.holderType}</div>
+                <div><span class="text-slate-300 text-[10px] uppercase font-bold block">Teléfono</span><strong class="text-sm tracking-wide">${OFFICIAL_RECEIVER_PM.phone}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjetas Resumen del Grupo -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Pozo Ronda ${state.currentRound}</span>
+              <p class="mt-1 text-lg font-black text-[#0B2545]">${fmtUsd(plan.netPotUsd)}</p>
+              <p class="text-[11px] text-slate-500">${fmtBs(potBs)} · Turno #${beneficiary ? beneficiary.turn : 1}</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Cuota + Interés</span>
+              <p class="mt-1 text-lg font-black text-[#00247D]">${fmtUsd(plan.totalQuotaUsd)}</p>
+              <p class="text-[11px] text-slate-500">${fmtUsd(plan.netShareUsd)} pozo + ${fmtUsd(plan.adminFeeUsd)} interés (${fmtBs(quotaBs)})</p>
+            </div>
+          </div>
+
+          <!-- Política de Demora ($4 USD a Tasa Euro del día) -->
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-950">
+            <span class="text-base leading-none">💶</span>
+            <div class="leading-relaxed">
+              <strong>Regla por Demora en Pago:</strong> Quien se atrase con el pago mensual o de ronda cancelará una comisión extra de <strong>${fmtUsd(state.lateFeeConfig.feeUsd)} a Tasa Euro del día (${Number(state.lateFeeConfig.euroRateBs).toFixed(2)} Bs/€)</strong>, equivalente a <strong>${fmtBs(moraBs)}</strong>.
+            </div>
+          </div>
+
+          <!-- Consulta de Estado por Cédula (y código discreto #ADMIN) -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">🔎 Consultar mi Estado Personal</h3>
+              <span class="text-[10px] text-slate-400">Por Cédula</span>
+            </div>
+
+            <form class="cedula-lookup-form flex gap-1.5">
+              <input type="text" value="${escapeHTML(state.lookupQuery)}" placeholder="Ej. V-19.405.812 o V-26.741.890" class="cedula-lookup-input flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#00247D]" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#0B2545] hover:bg-[#00247D] text-white text-xs font-extrabold cursor-pointer">
+                Buscar
+              </button>
+            </form>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-quick-cedula="V-24.819.302" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700 cursor-pointer">Al día (V-24.819.302)</button>
+              <button type="button" data-quick-cedula="V-19.405.812" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[10px] font-bold text-rose-800 cursor-pointer">Mora Euro (V-19.405.812)</button>
+              <button type="button" data-quick-cedula="V-26.741.890" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-[10px] font-bold text-amber-800 cursor-pointer">En revisión KYC</button>
+            </div>
+
+            ${lookupHTML}
+          </div>
+
+          <!-- Lista Pública de Turnos -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">🔄 Calendario de Turnos (${state.participants.length}/${plan.participantsCount} cupos)</h3>
+              <button type="button" data-app-tab="kyc" class="px-2.5 py-1 rounded-lg bg-[#00247D] text-white text-[11px] font-bold cursor-pointer">
+                + Unirme al San
+              </button>
+            </div>
+            <div class="space-y-1.5">
+              ${state.participants.slice().sort((a, b) => a.turn - b.turn).map((p) => `
+                <div class="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-6 h-6 rounded-full bg-[#0B2545] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">${p.turn}</span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold text-[#0B2545] truncate">${escapeHTML(p.name)}</p>
+                      <p class="text-[10px] text-slate-500">${escapeHTML(p.cedula)} · KYC Verificado</p>
+                    </div>
+                  </div>
+                  ${p.receivedPot
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 shrink-0">Cobrado</span>`
+                    : p.turn === state.currentRound
+                      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 shrink-0">Turno Actual</span>`
+                      : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 shrink-0">En Espera</span>`
+                  }
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===================================================================== */
+    /* VISTA 2: REGISTRO KYC + CONTRATO AUTOMÁTICO AL CORREO                 */
+    /* ===================================================================== */
+    function buildKycViewHTML() {
+      const w = state.kycWizard;
+      const allPlans = getAllPlans();
+      const plan = allPlans[w.planId] || getActivePlan();
+      const steps = ['1. Datos', '2. Pago Móvil', '3. Cédula', '4. Selfie'];
+
+      return `
+        <div class="p-3.5 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3.5 view-enter">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0B2545]">Registro y Verificación KYC</h2>
+              <p class="text-[11px] text-slate-500">Genera tu contrato de adhesión al completar los 4 pasos.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#FFD100]/30 text-[#0B2545] shrink-0">
+              ${escapeHTML(plan.shortLabel)} · ${fmtUsd(plan.totalQuotaUsd)}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            ${steps.map((label, i) => {
+              const s = i + 1;
+              const style = w.step === s
+                ? 'bg-[#00247D] text-white'
+                : w.step > s
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-slate-100 text-slate-500';
+              return `<div class="py-1.5 px-1 rounded-lg text-center text-[10px] font-extrabold ${style}">${label}</div>`;
+            }).join('')}
+          </div>
+
+          ${w.step === 1 ? `
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Selecciona el Plan del San *</label>
+                <select id="kyc-plan-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  ${Object.values(allPlans).map((p) => `
+                    <option value="${p.id}" ${w.planId === p.id ? 'selected' : ''}>
+                      ${escapeHTML(p.name)} (${p.participantsCount} pers.) — Cuota ${fmtUsd(p.totalQuotaUsd)} (${fmtUsd(p.netShareUsd)} pozo + ${fmtUsd(p.adminFeeUsd)} interés)
+                    </option>
+                  `).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nombre y Apellido Completo *</label>
+                <input id="kyc-inp-name" type="text" value="${escapeHTML(w.name)}" placeholder="Ej. Valentina Sofía Mendoza" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Cédula de Identidad *</label>
+                  <input id="kyc-inp-cedula" type="text" value="${escapeHTML(w.cedula)}" placeholder="V-30.118.442" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Teléfono WhatsApp *</label>
+                  <input id="kyc-inp-phone" type="text" value="${escapeHTML(w.phone)}" placeholder="0414-5550199" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Dirección Exacta de Vivienda *</label>
+                <textarea id="kyc-inp-address" rows="2" placeholder="Estado, Municipio/Ciudad, Urbanización/Sector, Calle, Casa o Edificio..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${escapeHTML(w.address)}</textarea>
+              </div>
+              <div class="flex justify-end pt-1">
+                <button type="button" data-kyc-next="2" class="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#00247D] text-white text-xs font-extrabold cursor-pointer">
+                  Siguiente: Pago Móvil →
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${w.step === 2 ? `
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Tu Banco de Pago Móvil (Para recibir tu pozo) *</label>
+                <select id="kyc-inp-bank" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  ${['Banesco (0134)', 'Banco de Venezuela (0102)', 'Mercantil (0105)', 'Provincial (0108)', 'BNC (0191)', 'Bancaribe (0114)'].map((b) => `<option ${w.pmBank === b ? 'selected' : ''}>${b}</option>`).join('')}
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Teléfono Pago Móvil *</label>
+                  <input id="kyc-inp-pmphone" type="text" value="${escapeHTML(w.pmPhone || w.phone)}" placeholder="0414-5550199" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Cédula Asociada *</label>
+                  <input id="kyc-inp-pmid" type="text" value="${escapeHTML(w.pmId || w.cedula)}" placeholder="V-30118442" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-[#0B2545]">
+                <strong>Recuerda:</strong> Tus cuotas las cancelarás al Pago Móvil oficial <strong>0105 Banco Mercantil · V-30.223.795 · 04121381136</strong>.
+              </div>
+              <div class="flex justify-between pt-1">
+                <button type="button" data-kyc-goto="1" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">← Atrás</button>
+                <button type="button" data-kyc-next="3" class="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#00247D] text-white text-xs font-extrabold cursor-pointer">Siguiente: Cédula →</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${w.step === 3 ? `
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Sube o Toma Foto de tu Cédula de Identidad *</label>
+                <input id="kyc-file-cedula" type="file" accept="image/*" capture="environment" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50" />
+              </div>
+              <div class="p-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center space-y-1.5">
+                <img src="${w.idPhoto}" alt="Cédula cargada" class="w-full h-36 object-cover rounded-lg mx-auto" />
+                <p class="text-[11px] text-slate-500">Imagen lista para validación biométrica.</p>
+              </div>
+              <div class="flex justify-between pt-1">
+                <button type="button" data-kyc-goto="2" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">← Atrás</button>
+                <button type="button" data-kyc-goto="4" class="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#00247D] text-white text-xs font-extrabold cursor-pointer">Siguiente: Selfie Biométrica →</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${w.step === 4 ? `
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-action="toggle-camera" class="px-3 py-1.5 rounded-xl bg-[#00247D] text-white text-xs font-bold cursor-pointer">
+                  ${w.cameraOn ? '⏹ Apagar Cámara' : '📷 Activar Cámara Facial'}
+                </button>
+                <button type="button" data-action="capture-selfie" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+                  ✓ Capturar y Validar Rostro
+                </button>
+              </div>
+
+              <video id="kyc-live-video" autoplay playsinline class="${w.cameraOn ? 'block' : 'hidden'} w-full h-36 object-cover rounded-xl bg-black"></video>
+
+              <div class="p-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center space-y-1">
+                <img src="${w.selfiePhoto}" alt="Selfie biométrica" class="w-28 h-28 object-cover rounded-xl mx-auto border border-slate-200 bg-white" />
+                <p class="text-[11px] text-emerald-700 font-bold">Autenticación biométrica lista.</p>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-100 text-[11px] text-slate-700 leading-relaxed">
+                <strong>Contrato a generar:</strong> ${escapeHTML(plan.name)} (${plan.participantsCount} pers.) · Cuota <strong>${fmtUsd(plan.totalQuotaUsd)}</strong> (${fmtUsd(plan.netShareUsd)} pozo + ${fmtUsd(plan.adminFeeUsd)} interés = ${fmtBs(plan.totalQuotaUsd * state.bcvRateBs)}) · Mora: <strong>${fmtUsd(state.lateFeeConfig.feeUsd)}</strong> a tasa Euro.
+              </div>
+
+              <label class="flex items-start gap-2 text-[11px] font-bold text-[#0B2545] cursor-pointer">
+                <input id="kyc-chk-terms" type="checkbox" ${w.acceptedTerms ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-[#00247D]" />
+                <span>Acepto los Términos y Condiciones y firmo digitalmente mi contrato de compromiso para ingresar al San.</span>
+              </label>
+
+              <div class="flex justify-between pt-1">
+                <button type="button" data-kyc-goto="3" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">← Atrás</button>
+                <button type="button" data-action="submit-kyc" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">
+                  ✓ Firmar y Enviar Solicitud
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ===================================================================== */
+    /* VISTA 3: PANEL PRIVADO DE ADMINISTRADOR (SOLO TRAS DESBLOQUEAR PIN)   */
+    /* ===================================================================== */
+    function buildAdminViewHTML() {
+      const plan = getActivePlan();
+      const roundMap = ensureRoundPayments(state.currentRound);
+      const quotaBs = plan.totalQuotaUsd * state.bcvRateBs;
+      const moraBs = getLateFeeBs();
+      const pendingKyc = state.kycRequests.filter((r) => r.status === 'pending');
+      const draft = state.plan4Draft || { modality: 'Bolsa', title: '', frequency: 'Mensual', netPotUsd: 1200, adminFeeUsd: 22 };
+      const previewP4 = buildCustomPlan4Object(draft);
+
+      return `
+        <div class="space-y-3.5 view-enter">
+          <!-- Cabecera Admin Privado -->
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <p class="text-xs font-extrabold text-emerald-950">🛡️ Panel Privado de Administrador</p>
+              <p class="text-[10px] text-emerald-800">Oculto en vista participante · Al bloquear vuelve a modo público limpio.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="admin-open-change-pin" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-bold cursor-pointer">
+                🔑 Cambiar Clave
+              </button>
+              <button type="button" data-action="lock-admin" class="px-2.5 py-1.5 rounded-xl bg-[#CF142B] text-white text-[11px] font-bold cursor-pointer">
+                Bloquear
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel de Ganancias del Administrador -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">💰 Comisiones del Administrador (${plan.commissionPct})</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900">${plan.shortLabel} · ${plan.participantsCount} pers.</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-[10px] font-bold text-slate-500 block">Comisión por Ronda</span>
+                <strong class="text-sm font-black text-emerald-700">${fmtUsd(plan.adminRoundUsd)}</strong>
+                <span class="text-[10px] text-slate-500 block">${fmtBs(plan.adminRoundUsd * state.bcvRateBs)}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-[10px] font-bold text-slate-500 block">Comisión Ciclo (${plan.participantsCount} Rondas)</span>
+                <strong class="text-sm font-black text-[#00247D]">${fmtUsd(plan.adminCycleUsd)}</strong>
+                <span class="text-[10px] text-slate-500 block">${fmtBs(plan.adminCycleUsd * state.bcvRateBs)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Constructor Exclusivo Plan 4 (+$1,000 USD · Capacidad 10 Personas) -->
+          <div class="p-3.5 rounded-2xl bg-white border-2 border-[#00247D]/25 shadow-2xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFD100]/30 text-[#0B2545]">
+                  Exclusivo Administrador · Capacidad 10 Personas
+                </span>
+                <h3 class="mt-1 text-xs sm:text-sm font-extrabold text-[#0B2545]">🏆 Configurar Plan 4 (Más de $1,000 USD)</h3>
+              </div>
+              ${state.customPlan4 ? `
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+                  ● Plan 4 Publicado
+                </span>
+              ` : `
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                  Sin publicar aún
+                </span>
+              `}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Modalidad *</label>
+                <select id="p4-modality-select" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  ${['Bolsa', 'San-Tanda', 'Susu'].map((m) => `<option value="${m}" ${draft.modality === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Frecuencia de Pago *</label>
+                <select id="p4-frequency-select" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  ${['Mensual', 'Quincenal', 'Semanal'].map((f) => `<option value="${f}" ${draft.frequency === f ? 'selected' : ''}>${f}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Pozo Total (> $1,000 USD) *</label>
+                <input id="p4-pot-input" type="number" min="1050" step="50" value="${escapeHTML(draft.netPotUsd)}" placeholder="1200" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-[#00247D]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Interés / Comisión Admin x Pers. ($)</label>
+                <input id="p4-fee-input" type="number" min="1" step="1" value="${escapeHTML(draft.adminFeeUsd)}" placeholder="22" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-extrabold text-emerald-700" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Capacidad del Grupo</label>
+                <input type="text" value="10 Personas (Fijo)" disabled class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-xs font-extrabold text-slate-700" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-700 mb-0.5">Nombre Personalizado (Opcional)</label>
+                <input id="p4-title-input" type="text" value="${escapeHTML(draft.title || '')}" placeholder="Ej. Plan 4 — Bolsa VIP $1,200" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs" />
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-[#eef4fb] border border-[#b3ceed] text-[11px] text-[#0B2545] space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold">Vista previa · ${escapeHTML(previewP4.name)}</span>
+                <span class="px-1.5 py-0.2 rounded-full bg-[#00247D] text-white text-[9px] font-extrabold">10 Participantes</span>
+              </div>
+              <p>
+                Cuota por persona: <strong>${fmtUsd(previewP4.totalQuotaUsd)}</strong> (${fmtBs(previewP4.totalQuotaUsd * state.bcvRateBs)}) = <strong>${fmtUsd(previewP4.netShareUsd)}</strong> pozo + <strong>${fmtUsd(previewP4.adminFeeUsd)}</strong> comisión (${previewP4.commissionPct}).
+              </p>
+              <p class="text-emerald-900 font-bold">
+                Ganancia Admin: ${fmtUsd(previewP4.adminRoundUsd)}/ronda · ${fmtUsd(previewP4.adminCycleUsd)} en las 10 rondas (${fmtBs(previewP4.adminCycleUsd * state.bcvRateBs)}).
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              ${state.customPlan4 ? `
+                <button type="button" data-action="delete-plan-4" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[#CF142B] text-xs font-bold cursor-pointer">
+                  Eliminar Plan 4
+                </button>
+              ` : ''}
+              <button type="button" data-action="save-activate-plan-4" class="px-3.5 py-1.5 rounded-xl bg-[#00247D] hover:bg-[#0B2545] text-white text-xs font-extrabold cursor-pointer">
+                ✓ ${state.customPlan4 ? 'Actualizar y Activar Plan 4' : 'Crear y Publicar Plan 4'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Correo Receptor de Contratos y Códigos OTP -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">📧 Correo Receptor de Contratos y Códigos de Clave</h3>
+            <div class="flex gap-1.5">
+              <input id="admin-email-input" type="email" value="${escapeHTML(state.adminNotificationEmail)}" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <button type="button" data-action="save-admin-email" class="px-3 py-1.5 rounded-xl bg-[#0B2545] text-white text-xs font-bold cursor-pointer">
+                Guardar
+              </button>
+            </div>
+          </div>
+
+          <!-- Solicitudes KYC + Auditoría de Contratos -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">🪪 Solicitudes KYC y Contratos (${pendingKyc.length} pend.)</h3>
+            </div>
+            ${state.kycRequests.map((req) => `
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-[#0B2545]">${escapeHTML(req.name)}</strong> · ${escapeHTML(req.cedula)}
+                    <span class="block text-[10px] text-slate-500">Contrato: <code>${escapeHTML(req.contractCode)}</code> · ${escapeHTML(req.emailDispatchStatus || '')}</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${req.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : req.status === 'rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
+                    ${req.status === 'approved' ? 'Aprobado' : req.status === 'rejected' ? 'Rechazado' : 'Pendiente'}
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-600">
+                  <strong>Vivienda:</strong> ${escapeHTML(req.address)}<br/>
+                  <strong>Pago Móvil:</strong> ${escapeHTML(req.pmBank)} · ${escapeHTML(req.pmPhone)} (${escapeHTML(req.pmId)})
+                </p>
+                <div class="grid grid-cols-2 gap-2">
+                  <img src="${req.idPhoto}" alt="Cédula" class="w-full h-20 object-cover rounded-lg border border-slate-200" />
+                  <img src="${req.selfiePhoto}" alt="Selfie" class="w-full h-20 object-contain rounded-lg border border-slate-200 bg-white" />
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
+                  <button type="button" data-view-contract-kyc="${req.id}" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#00247D] border border-blue-200 text-[11px] font-bold cursor-pointer">
+                    📄 Ver / Reenviar Contrato
+                  </button>
+                  ${req.status === 'pending' ? `
+                    <div class="flex gap-1.5">
+                      <button type="button" data-reject-kyc="${req.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer">✕ Rechazar</button>
+                      <button type="button" data-approve-kyc="${req.id}" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer">✓ Aprobar</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Control de Cuotas, Mora Euro y Contratos de Miembros -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">💳 Cuotas Ronda ${state.currentRound} y Mora Euro</h3>
+              <span class="text-[10px] font-bold text-slate-500">Mora: ${fmtBs(moraBs)}</span>
+            </div>
+            ${state.participants.map((p) => {
+              const st = roundMap[p.id] || 'pending';
+              const exempt = isLateFeeExempt(state.currentRound, p.id);
+              const applyMora = st === 'late' && state.lateFeeConfig.autoApplyOnLate && !exempt;
+              const dueBs = st === 'paid' ? 0 : quotaBs + (applyMora ? moraBs : 0);
+
+              return `
+                <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <strong>#${p.turn} · ${escapeHTML(p.name)}</strong>
+                      <span class="block text-[10px] text-slate-500">${escapeHTML(p.pmBank)} · ${escapeHTML(p.pmPhone)}</span>
+                    </div>
+                    <div class="text-right">
+                      <strong class="text-[#0B2545]">${st === 'paid' ? 'Verificado' : fmtBs(dueBs)}</strong>
+                      ${applyMora ? `<span class="block text-[10px] font-bold text-[#CF142B]">+${fmtBs(moraBs)} mora</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <div class="flex flex-wrap gap-1">
+                      <button type="button" data-pay-status="paid" data-member-id="${p.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${st === 'paid' ? 'bg-emerald-700 text-white' : 'bg-white border border-slate-200 text-slate-700'}">✓ Pagado</button>
+                      <button type="button" data-pay-status="pending" data-member-id="${p.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${st === 'pending' ? 'bg-amber-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">⏳ Pendiente</button>
+                      <button type="button" data-pay-status="late" data-member-id="${p.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${st === 'late' ? 'bg-rose-700 text-white' : 'bg-white border border-slate-200 text-slate-700'}">💶 Atrasado</button>
+                      ${st === 'late' ? `
+                        <button type="button" data-toggle-exempt="${p.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white border border-slate-300 text-slate-700 cursor-pointer">
+                          ${exempt ? 'Reactivar Mora' : 'Exonerar Mora'}
+                        </button>
+                      ` : ''}
+                    </div>
+                    <button type="button" data-view-contract-member="${p.id}" class="px-2 py-1 rounded-lg bg-blue-50 text-[#00247D] text-[10px] font-bold cursor-pointer">
+                      📄 Contrato
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Tasas BCV / Euro y Liberación del Pozo -->
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-[#0B2545]">⚙️ Tasas BCV / Euro y Liberación de Pozo</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tasa BCV (Bs/$)</label>
+                <input id="adm-bcv-input" type="number" step="0.01" value="${state.bcvRateBs}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tasa Euro (Bs/€)</label>
+                <input id="adm-euro-input" type="number" step="0.01" value="${state.lateFeeConfig.euroRateBs}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Ronda Activa</label>
+                <select id="adm-round-select" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  ${state.participants.map((_, idx) => `<option value="${idx + 1}" ${state.currentRound === idx + 1 ? 'selected' : ''}>Ronda ${idx + 1}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-action="save-rates-admin" class="px-3 py-1.5 rounded-xl bg-[#0B2545] text-white text-xs font-bold cursor-pointer">
+                Guardar Tasas
+              </button>
+              <button type="button" data-action="open-release-pot" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">
+                💸 Liberar Pozo Ronda ${state.currentRound}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===================================================================== */
+    /* 11. CÁMARA BIOMÉTRICA Y EVENTOS DINÁMICOS                             */
+    /* ===================================================================== */
+    async function toggleKycCamera() {
+      if (state.kycWizard.cameraOn) {
+        stopKycCamera();
+        state.kycWizard.cameraOn = false;
+        persistState();
+        renderAll();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        captureKycSelfieSnapshot();
+        showToast('Cámara no disponible: captura biométrica simulada.', '📷');
+        return;
+      }
+      try {
+        activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        state.kycWizard.cameraOn = true;
+        persistState();
+        renderAll();
+        attachStreamToVideos();
+      } catch (e) {
+        captureKycSelfieSnapshot();
+        showToast('Acceso a cámara no concedido: biometría simulada.', '📷');
+      }
+    }
+
+    function attachStreamToVideos() {
+      document.querySelectorAll('#kyc-live-video').forEach((v) => {
+        if (activeMediaStream) v.srcObject = activeMediaStream;
+      });
+    }
+
+    function stopKycCamera() {
+      if (activeMediaStream) {
+        activeMediaStream.getTracks().forEach((t) => t.stop());
+        activeMediaStream = null;
+      }
+      state.kycWizard.cameraOn = false;
+    }
+
+    function captureKycSelfieSnapshot() {
+      const video = document.querySelector('#kyc-live-video');
+      if (video && activeMediaStream && video.videoWidth > 0) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 220;
+        canvas.height = 220;
+        canvas.getContext('2d').drawImage(video, 0, 0, 220, 220);
+        state.kycWizard.selfiePhoto = canvas.toDataURL('image/jpeg', 0.82);
+      } else {
+        const ini = (state.kycWizard.name || 'VE').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+        state.kycWizard.selfiePhoto = makeDemoSelfieSVG(ini || 'VE', '#0F766E');
+      }
+      stopKycCamera();
+      persistState();
+      renderAll();
+      showToast('Rostro capturado y autenticado.', '✓');
+    }
+
+    function bindAppContainerEvents(containerEl) {
+      if (!containerEl) return;
+
+      containerEl.querySelectorAll('.secret-logo-btn').forEach((btn) => {
+        btn.addEventListener('click', handleSecretLogoTap);
+      });
+
+      containerEl.querySelectorAll('[data-app-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-app-tab');
+          if (tab === 'admin' && !state.isAdminUnlocked) {
+            openPinModal(false);
+            return;
+          }
+          stopKycCamera();
+          state.activeView = tab;
+          persistState();
+          renderAll();
+        });
+      });
+
+      containerEl.querySelectorAll('[data-select-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-select-plan');
+          const allPlans = getAllPlans();
+          if (!allPlans[pid]) return;
+          state.planId = pid;
+          state.kycWizard.planId = pid;
+          state.groupName = `${allPlans[pid].name} · Tasa BCV`;
+          persistState();
+          renderAll();
+          showToast(`Seleccionado ${allPlans[pid].name}`, '🏦');
+        });
+      });
+
+      containerEl.querySelectorAll('.cedula-lookup-form').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = form.querySelector('.cedula-lookup-input');
+          const raw = (inp ? inp.value : '').trim();
+
+          if (raw.toUpperCase() === '#ADMIN') {
+            if (inp) inp.value = '';
+            openPinModal(false);
+            return;
+          }
+          if (raw.startsWith('#') && raw.slice(1) === state.adminPin) {
+            if (inp) inp.value = '';
+            state.isAdminUnlocked = true;
+            state.activeView = 'admin';
+            persistState();
+            renderAll();
+            showToast('Sesión privada activada.', '🛡️');
+            return;
+          }
+
+          state.lookupQuery = raw;
+          persistState();
+          renderAll();
+        });
+      });
+
+      containerEl.querySelectorAll('[data-quick-cedula]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.lookupQuery = btn.getAttribute('data-quick-cedula');
+          persistState();
+          renderAll();
+        });
+      });
+
+      containerEl.querySelectorAll('[data-action="copy-official-pm"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(getPagoMovilCopyString()).catch(() => {});
+          showToast('Datos de Pago Móvil Mercantil copiados.', '📋');
+        });
+      });
+
+      containerEl.querySelectorAll('[data-action="sync-bcv"]').forEach((btn) => {
+        btn.addEventListener('click', () => syncOfficialBcvRate(false));
+      });
+
+      containerEl.querySelectorAll('[data-action="open-terms"]').forEach((btn) => {
+        btn.addEventListener('click', () => openTermsModal(false));
+      });
+
+      containerEl.querySelectorAll('[data-action="lock-admin"]').forEach((btn) => {
+        btn.addEventListener('click', lockAdminAndHide);
+      });
+
+      containerEl.querySelectorAll('[data-action="admin-open-change-pin"]').forEach((btn) => {
+        btn.addEventListener('click', () => openPinModal(true));
+      });
+
+      containerEl.querySelectorAll('[data-kyc-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopKycCamera();
+          state.kycWizard.step = Number(btn.getAttribute('data-kyc-goto'));
+          persistState();
+          renderAll();
+        });
+      });
+
+      containerEl.querySelectorAll('[data-kyc-next]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = Number(btn.getAttribute('data-kyc-next'));
+          const w = state.kycWizard;
+          if (w.step === 1) {
+            w.planId = containerEl.querySelector('#kyc-plan-select')?.value || w.planId;
+            w.name = (containerEl.querySelector('#kyc-inp-name')?.value || '').trim();
+            w.cedula = (containerEl.querySelector('#kyc-inp-cedula')?.value || '').trim();
+            w.phone = (containerEl.querySelector('#kyc-inp-phone')?.value || '').trim();
+            w.address = (containerEl.querySelector('#kyc-inp-address')?.value || '').trim();
+            if (!w.name || !w.cedula || !w.address) {
+              showToast('Completa nombre, cédula y dirección de vivienda.', '⚠️');
+              return;
+            }
+          } else if (w.step === 2) {
+            w.pmBank = containerEl.querySelector('#kyc-inp-bank')?.value || w.pmBank;
+            w.pmPhone = (containerEl.querySelector('#kyc-inp-pmphone')?.value || w.phone).trim();
+            w.pmId = (containerEl.querySelector('#kyc-inp-pmid')?.value || w.cedula).trim();
+            if (!w.pmPhone || !w.pmId) {
+              showToast('Completa los datos de Pago Móvil.', '⚠️');
+              return;
+            }
+          }
+          w.step = next;
+          persistState();
+          renderAll();
+        });
+      });
+
+      const fileInput = containerEl.querySelector('#kyc-file-cedula');
+      if (fileInput) {
+        fileInput.addEventListener('change', (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.kycWizard.idPhoto = reader.result;
+            persistState();
+            renderAll();
+            showToast('Cédula cargada correctamente.', '🪪');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const camBtn = containerEl.querySelector('[data-action="toggle-camera"]');
+      if (camBtn) camBtn.addEventListener('click', toggleKycCamera);
+
+      const snapBtn = containerEl.querySelector('[data-action="capture-selfie"]');
+      if (snapBtn) snapBtn.addEventListener('click', captureKycSelfieSnapshot);
+
+      const submitKycBtn = containerEl.querySelector('[data-action="submit-kyc"]');
+      if (submitKycBtn) {
+        submitKycBtn.addEventListener('click', async () => {
+          const w = state.kycWizard;
+          const chk = containerEl.querySelector('#kyc-chk-terms');
+          if (!chk?.checked) {
+            showToast('Debes aceptar y firmar los Términos y Condiciones.', '⚠️');
+            return;
+          }
+          if (!w.name || !w.cedula) {
+            showToast('Faltan datos personales. Regresa al Paso 1.', '⚠️');
+            return;
+          }
+
+          stopKycCamera();
+          const contractCode = 'ETTV-CONT-2026-' + Math.floor(100 + Math.random() * 900);
+          const createdAt = new Date().toLocaleString('es-VE');
+          const targetEmail = (state.adminNotificationEmail || DEFAULT_ADMIN_EMAIL).trim() || DEFAULT_ADMIN_EMAIL;
+
+          const newReq = {
+            id: 'kyc-' + Date.now(),
+            name: w.name,
+            cedula: w.cedula,
+            phone: w.phone || '0414-0000000',
+            address: w.address,
+            pmBank: w.pmBank,
+            pmPhone: w.pmPhone || w.phone,
+            pmId: w.pmId || w.cedula,
+            planId: w.planId,
+            contractCode,
+            contractCreatedAt: createdAt,
+            emailDispatchStatus: `Enviando a ${targetEmail}...`,
+            status: 'pending',
+            rejectionNote: '',
+            termsAccepted: true,
+            idPhoto: w.idPhoto,
+            selfiePhoto: w.selfiePhoto
+          };
+
+          state.kycRequests.unshift(newReq);
+          state.lookupQuery = w.cedula;
+          state.kycWizard = {
+            ...createInitialDemoState().kycWizard,
+            planId: w.planId,
+            step: 1
+          };
+          state.activeView = 'san';
+          persistState();
+          renderAll();
+
+          openContractModal(newReq);
+          await dispatchContractEmailToAdmin(newReq, true);
+          openContractModal(newReq);
+        });
+      }
+
+      // Eventos Panel Privado Administrador
+      const saveEmailBtn = containerEl.querySelector('[data-action="save-admin-email"]');
+      if (saveEmailBtn) {
+        saveEmailBtn.addEventListener('click', () => {
+          const val = (containerEl.querySelector('#admin-email-input')?.value || '').trim();
+          if (val && val.includes('@')) {
+            state.adminNotificationEmail = val;
+            persistState();
+            showToast(`Correo receptor guardado: ${val}`, '📧');
+          }
+        });
+      }
+
+      // Eventos Constructor Plan 4 (+$1,000 USD · 10 Personas)
+      const syncPlan4DraftFromInputs = () => {
+        const modEl = containerEl.querySelector('#p4-modality-select');
+        const freqEl = containerEl.querySelector('#p4-frequency-select');
+        const potEl = containerEl.querySelector('#p4-pot-input');
+        const feeEl = containerEl.querySelector('#p4-fee-input');
+        const titleEl = containerEl.querySelector('#p4-title-input');
+        if (!modEl || !potEl) return;
+        state.plan4Draft = {
+          modality: modEl.value || 'Bolsa',
+          frequency: freqEl?.value || 'Mensual',
+          netPotUsd: Number(potEl.value || 1200),
+          adminFeeUsd: Number(feeEl?.value || 22),
+          title: titleEl?.value || ''
+        };
+      };
+
+      ['#p4-modality-select', '#p4-frequency-select', '#p4-pot-input', '#p4-fee-input', '#p4-title-input'].forEach((sel) => {
+        const el = containerEl.querySelector(sel);
+        if (el) {
+          el.addEventListener('change', () => {
+            syncPlan4DraftFromInputs();
+            persistState();
+            renderAll();
+          });
+        }
+      });
+
+      const savePlan4Btn = containerEl.querySelector('[data-action="save-activate-plan-4"]');
+      if (savePlan4Btn) {
+        savePlan4Btn.addEventListener('click', () => {
+          syncPlan4DraftFromInputs();
+          const rawPot = Number(state.plan4Draft.netPotUsd || 0);
+          if (rawPot <= 1000) {
+            showToast('El pozo total del Plan 4 debe ser mayor a $1,000 USD (ej. $1,200).', '⚠️');
+            return;
+          }
+          const builtPlan4 = buildCustomPlan4Object(state.plan4Draft);
+          state.customPlan4 = builtPlan4;
+          state.planId = 'plan4';
+          state.kycWizard.planId = 'plan4';
+          state.groupName = `${builtPlan4.name} · Tasa BCV`;
+          persistState();
+          renderAll();
+          showToast(`${builtPlan4.name} (10 personas) creado y activado.`, '🏆');
+        });
+      }
+
+      const deletePlan4Btn = containerEl.querySelector('[data-action="delete-plan-4"]');
+      if (deletePlan4Btn) {
+        deletePlan4Btn.addEventListener('click', () => {
+          state.customPlan4 = null;
+          if (state.planId === 'plan4') {
+            state.planId = 'plan1';
+            state.kycWizard.planId = 'plan1';
+            state.groupName = `${BASE_SAN_PLANS.plan1.name} · Tasa BCV`;
+          }
+          persistState();
+          renderAll();
+          showToast('Plan 4 eliminado.', '🗑️');
+        });
+      }
+
+      containerEl.querySelectorAll('[data-view-contract-kyc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const req = state.kycRequests.find((r) => r.id === btn.getAttribute('data-view-contract-kyc'));
+          if (req) openContractModal(req);
+        });
+      });
+
+      containerEl.querySelectorAll('[data-view-contract-member]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mem = state.participants.find((p) => p.id === btn.getAttribute('data-view-contract-member'));
+          if (mem) openContractModal(mem);
+        });
+      });
+
+      containerEl.querySelectorAll('[data-approve-kyc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const req = state.kycRequests.find((r) => r.id === btn.getAttribute('data-approve-kyc'));
+          if (!req) return;
+          req.status = 'approved';
+          const newMember = {
+            id: 'p-' + Date.now(),
+            turn: state.participants.length + 1,
+            name: req.name,
+            cedula: req.cedula,
+            phone: req.phone,
+            address: req.address,
+            pmBank: req.pmBank,
+            pmPhone: req.pmPhone,
+            pmId: req.pmId,
+            planId: req.planId,
+            contractCode: req.contractCode,
+            contractCreatedAt: req.contractCreatedAt,
+            emailDispatchStatus: req.emailDispatchStatus,
+            receivedPot: false,
+            releasedInfo: '',
+            kycVerified: true,
+            idPhoto: req.idPhoto,
+            selfiePhoto: req.selfiePhoto
+          };
+          state.participants.push(newMember);
+          Object.keys(state.roundPayments).forEach((r) => {
+            state.roundPayments[r][newMember.id] = 'pending';
+          });
+          persistState();
+          renderAll();
+          showToast(`${req.name} incorporado al Turno #${newMember.turn}.`, '✓');
+        });
+      });
+
+      containerEl.querySelectorAll('[data-reject-kyc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const req = state.kycRequests.find((r) => r.id === btn.getAttribute('data-reject-kyc'));
+          if (!req) return;
+          req.status = 'rejected';
+          persistState();
+          renderAll();
+          showToast('Solicitud KYC rechazada.', '✕');
+        });
+      });
+
+      containerEl.querySelectorAll('[data-pay-status]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const st = btn.getAttribute('data-pay-status');
+          const mid = btn.getAttribute('data-member-id');
+          const map = ensureRoundPayments(state.currentRound);
+          map[mid] = st;
+          persistState();
+          renderAll();
+          showToast('Estado de cuota actualizado.', '💳');
+        });
+      });
+
+      containerEl.querySelectorAll('[data-toggle-exempt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mid = btn.getAttribute('data-toggle-exempt');
+          const key = `${state.currentRound}_${mid}`;
+          state.lateFeeExemptions[key] = !state.lateFeeExemptions[key];
+          persistState();
+          renderAll();
+          showToast('Exoneración de mora actualizada.', '💶');
+        });
+      });
+
+      const saveRatesBtn = containerEl.querySelector('[data-action="save-rates-admin"]');
+      if (saveRatesBtn) {
+        saveRatesBtn.addEventListener('click', () => {
+          const bcv = parseFloat(containerEl.querySelector('#adm-bcv-input')?.value);
+          const eur = parseFloat(containerEl.querySelector('#adm-euro-input')?.value);
+          const rnd = parseInt(containerEl.querySelector('#adm-round-select')?.value, 10);
+          if (bcv > 0) state.bcvRateBs = bcv;
+          if (eur > 0) state.lateFeeConfig.euroRateBs = eur;
+          if (rnd >= 1) state.currentRound = rnd;
+          persistState();
+          renderAll();
+          showToast('Tasas BCV / Euro y ronda guardadas.', '⚙️');
+        });
+      }
+
+      const releaseBtn = containerEl.querySelector('[data-action="open-release-pot"]');
+      if (releaseBtn) {
+        releaseBtn.addEventListener('click', () => {
+          const ben = state.participants.find((p) => p.turn === state.currentRound) || state.participants[0];
+          if (!ben) return;
+          const plan = getActivePlan();
+          const potBs = plan.netPotUsd * state.bcvRateBs;
+          const body = document.getElementById('release-modal-body');
+          body.innerHTML = `
+            <h3 class="text-sm font-extrabold text-[#0B2545]">Confirmar Liberación del Pozo</h3>
+            <p class="text-xs text-slate-600">Se liberará <strong>${fmtUsd(plan.netPotUsd)} (${fmtBs(potBs)})</strong> al Pago Móvil de <strong>${escapeHTML(ben.name)}</strong> (${escapeHTML(ben.pmBank)} · ${escapeHTML(ben.pmPhone)}).</p>
+            <input id="inp-release-ref" type="text" placeholder="Referencia Pago Móvil (Ej. PM-99210)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <div class="flex justify-end gap-2">
+              <button type="button" id="btn-cancel-release" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold cursor-pointer">Cancelar</button>
+              <button type="button" id="btn-confirm-release" class="px-4 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">✓ Confirmar Pago</button>
+            </div>
+          `;
+          const modal = document.getElementById('release-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+
+          document.getElementById('btn-cancel-release').onclick = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          };
+          document.getElementById('btn-confirm-release').onclick = () => {
+            const ref = (document.getElementById('inp-release-ref')?.value || '').trim() || 'LIB-OK';
+            ben.receivedPot = true;
+            ben.releasedInfo = `Ronda ${state.currentRound} · Ref. ${ref}`;
+            if (state.currentRound < state.participants.length) state.currentRound += 1;
+            persistState();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderAll();
+            showToast(`Pozo liberado a ${ben.name}.`, '💸');
+          };
+        });
+      }
+    }
+
+    function renderAll() {
+      const barLogo = document.getElementById('preview-bar-logo');
+      const tabLogo = document.getElementById('chrome-tab-logo');
+      const pill = document.getElementById('top-legal-pill');
+      const omnibox = document.getElementById('chrome-omnibox-rate');
+
+      if (barLogo) barLogo.innerHTML = getBrandLogoSVG(26);
+      if (tabLogo) tabLogo.innerHTML = getBrandLogoSVG(16);
+      if (omnibox) omnibox.textContent = `BCV Auto: ${state.bcvRateBs.toFixed(2)} Bs/$`;
+      if (pill) {
+        pill.innerHTML = state.termsAccepted
+          ? `<span class="text-emerald-700">✓ Términos v1.0 (${escapeHTML(state.termsReceiptCode)})</span>`
+          : `<span class="text-amber-700">⏳ Términos pendientes</span>`;
+      }
+
+      const phoneWrapper = document.getElementById('phone-mockup-wrapper');
+      const chromeWrapper = document.getElementById('chrome-mockup-wrapper');
+      const btnPhone = document.getElementById('btn-device-phone');
+      const btnChrome = document.getElementById('btn-device-chrome');
+
+      if (state.device === 'chrome') {
+        phoneWrapper.classList.add('hidden');
+        chromeWrapper.classList.remove('hidden');
+        btnChrome.classList.add('bg-white', 'text-[#0B2545]', 'shadow-xs');
+        btnChrome.classList.remove('text-slate-200');
+        btnPhone.classList.remove('bg-white', 'text-[#0B2545]', 'shadow-xs');
+        btnPhone.classList.add('text-slate-200');
+      } else {
+        chromeWrapper.classList.add('hidden');
+        phoneWrapper.classList.remove('hidden');
+        btnPhone.classList.add('bg-white', 'text-[#0B2545]', 'shadow-xs');
+        btnPhone.classList.remove('text-slate-200');
+        btnChrome.classList.remove('bg-white', 'text-[#0B2545]', 'shadow-xs');
+        btnChrome.classList.add('text-slate-200');
+      }
+
+      const phoneContainer = document.getElementById('phone-app-container');
+      const chromeContainer = document.getElementById('chrome-app-container');
+
+      if (phoneContainer) {
+        phoneContainer.innerHTML = buildAppHTML(false);
+        bindAppContainerEvents(phoneContainer);
+      }
+      if (chromeContainer) {
+        chromeContainer.innerHTML = buildAppHTML(true);
+        bindAppContainerEvents(chromeContainer);
+      }
+
+      if (state.kycWizard.cameraOn) {
+        attachStreamToVideos();
+      }
+    }
+
+    /* ===================================================================== */
+    /* 12. EVENTOS GLOBALES DE LA BARRA Y MODALES                            */
+    /* ===================================================================== */
+    document.getElementById('btn-device-phone').addEventListener('click', () => {
+      state.device = 'phone';
+      persistState();
+      renderAll();
+    });
+
+    document.getElementById('btn-device-chrome').addEventListener('click', () => {
+      state.device = 'chrome';
+      persistState();
+      renderAll();
+    });
+
+    document.getElementById('btn-sim-install').addEventListener('click', () => openTermsModal(true));
+
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      stopKycCamera();
+      state = createInitialDemoState();
+      persistState();
+      renderAll();
+      syncOfficialBcvRate(true);
+      showToast('Vista previa reiniciada.', '↺');
+    });
+
+    document.getElementById('btn-close-terms').addEventListener('click', closeTermsModal);
+
+    document.getElementById('btn-accept-terms').addEventListener('click', () => {
+      const chk = document.getElementById('chk-terms-accept');
+      if (!chk || !chk.checked) {
+        showToast('Marca la casilla de aceptación para continuar.', '⚠️');
+        return;
+      }
+      if (!state.termsReceiptCode) {
+        state.termsReceiptCode = 'ETTV-LEGAL-' + Math.floor(100000 + Math.random() * 900000);
+        state.termsAcceptedAt = new Date().toLocaleString('es-VE');
+      }
+      state.termsAccepted = true;
+      persistState();
+      closeTermsModal();
+      renderAll();
+      showToast('Términos v1.0 aceptados (' + state.termsReceiptCode + ').', '✓');
+    });
+
+    document.getElementById('btn-copy-receipt').addEventListener('click', () => {
+      if (!state.termsReceiptCode) {
+        showToast('Acepta los Términos primero para generar el comprobante.', '⚠️');
+        return;
+      }
+      const txt = `es tu turno VENEZUELA — Comprobante: ${state.termsReceiptCode} (${state.termsAcceptedAt})`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('Comprobante copiado.', '📋');
+    });
+
+    document.getElementById('btn-close-pin').addEventListener('click', closePinModal);
+    document.getElementById('btn-cancel-pin').addEventListener('click', closePinModal);
+    document.getElementById('btn-submit-pin').addEventListener('click', verifyPinAndUnlock);
+    document.getElementById('inp-admin-pin').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyPinAndUnlock();
+    });
+
+    document.getElementById('btn-open-change-pin-flow').addEventListener('click', () => {
+      switchPinModalMode('change');
+    });
+    document.getElementById('btn-back-to-pin-login').addEventListener('click', () => {
+      switchPinModalMode('login');
+    });
+    document.getElementById('btn-resend-pin-otp').addEventListener('click', () => {
+      sendPinRecoveryOtpToEmail(true);
+    });
+    document.getElementById('btn-confirm-pin-update').addEventListener('click', confirmAdminPinUpdate);
+    document.getElementById('inp-confirm-new-pin').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmAdminPinUpdate();
+    });
+
+    document.getElementById('btn-close-contract').addEventListener('click', closeContractModal);
+    document.getElementById('btn-resend-contract-email').addEventListener('click', async () => {
+      if (!activeContractRecord) return;
+      await dispatchContractEmailToAdmin(activeContractRecord, true);
+      openContractModal(activeContractRecord);
+    });
+    document.getElementById('btn-copy-contract').addEventListener('click', () => {
+      if (!activeContractRecord) return;
+      const plain = buildContractPlainText(activeContractRecord);
+      if (navigator.clipboard) navigator.clipboard.writeText(plain).catch(() => {});
+      showToast('Contrato copiado al portapapeles.', '📋');
+    });
+    document.getElementById('btn-print-contract').addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openPinModal(false);
+      }
+    });
+
+    // Inicialización al cargar
+    renderAll();
+    syncOfficialBcvRate(true);
+    setInterval(() => syncOfficialBcvRate(true), 30 * 60 * 1000);
+
+    if (!state.termsAccepted) {
+      setTimeout(() => openTermsModal(false), 260);
+    }
+  </script>
+</body>
+</html>
